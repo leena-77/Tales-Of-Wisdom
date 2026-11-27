@@ -574,6 +574,60 @@
         max-width: 120px;
       }
     }
+  
+    /* Single Featured KPI Card */
+    .single-kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+    .single-kpi-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-dark);
+    }
+    .single-kpi-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+    }
+    .single-kpi-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #E8F4EC;
+      color: var(--green);
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.3px;
+    }
+    .single-kpi-val {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.8px;
+      line-height: 1;
+    }
+    .single-kpi-track {
+      width: 100%;
+      height: 10px;
+      background: #ECE7DC;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 12px 0 10px;
+      position: relative;
+    }
+    .single-kpi-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--c-curriculum), var(--c-frontend));
+      border-radius: 5px;
+      transition: width 0.35s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -623,6 +677,28 @@
     </div>
 
     <!-- Executive KPI Grid -->
+        <!-- Dedicated Single KPI Progress Card -->
+    <div class="single-kpi-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="single-kpi-title">Overall System Completion</span>
+          <span class="single-kpi-badge">Audited Baseline</span>
+        </div>
+        <div class="single-kpi-val" id="single-kpi-val">
+          42.0% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 100%</span>
+        </div>
+      </div>
+
+      <div class="single-kpi-track">
+        <div id="single-kpi-bar" class="single-kpi-fill" style="width: 42%;"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted);">
+        <span id="single-kpi-tasks">✓ 17 of 29 Core Deliverables Verified</span>
+        <span id="single-kpi-status" style="font-weight:600;color:var(--green);">● Active Baseline: 42.0% of FYP</span>
+      </div>
+    </div>
+
     <div class="controls-row">
       <div class="section-heading">
         <span>⚡ 5 Verified Architecture Layers & Deliverable Checklists</span>
@@ -905,7 +981,7 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
     function renderApp() {
       const data = calculateProgress();
 
-      // Overall System Progress in Top Banner
+      // Overall System Progress in Top Banner & Single KPI Card
       const overallValEl = document.getElementById("kpi-overall-val");
       if (overallValEl) {
         overallValEl.textContent = `${data.totalSystemEarned.toFixed(1)}% / 100%`;
@@ -913,6 +989,24 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
       const overallBar = document.getElementById("kpi-overall-bar");
       if (overallBar) {
         overallBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
+      }
+
+      // Single Featured KPI Card
+      const singleValEl = document.getElementById("single-kpi-val");
+      if (singleValEl) {
+        singleValEl.innerHTML = `${data.totalSystemEarned.toFixed(1)}% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 100%</span>`;
+      }
+      const singleBar = document.getElementById("single-kpi-bar");
+      if (singleBar) {
+        singleBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
+      }
+      const singleTasksEl = document.getElementById("single-kpi-tasks");
+      if (singleTasksEl) {
+        singleTasksEl.textContent = `✓ ${data.totalChecked} of ${data.totalItems} Core Deliverables Verified`;
+      }
+      const singleStatusEl = document.getElementById("single-kpi-status");
+      if (singleStatusEl) {
+        singleStatusEl.textContent = `● Progress: ${data.totalSystemEarned.toFixed(1)}% of FYP`;
       }
 
       // Render the 5 Layer Cards
