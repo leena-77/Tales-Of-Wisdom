@@ -3,36 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tales of Wisdom — Verified Engineering Audit Dashboard (42.0% Baseline)</title>
+  <title>Tales of Wisdom — Liquid Glass Engineering Dashboard (42.0%)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #F8F5EE;
-      --card: #FFFFFF;
-      --card-alt: #FAF7F0;
-      --border: #E8E2D5;
-      --border-dark: #D8D0C0;
-      --text: #1E232A;
-      --text-muted: #5C6470;
-      --text-subtle: #8A92A0;
+      --bg-base: #EAEBF0;
+      --glass-card: rgba(255, 255, 255, 0.68);
+      --glass-card-hover: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-border-subtle: rgba(255, 255, 255, 0.5);
+      --text-main: #14171F;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
 
-      /* 5 Layer Semantic Identity Colors */
-      --c-curriculum: #2A6F97;  /* Deep Ocean Blue */
-      --c-rag: #7209B7;         /* Imperial Purple */
-      --c-game: #D94E34;        /* Crimson Vermilion */
-      --c-backend: #C97A1E;     /* Antique Bronze */
-      --c-frontend: #107E3E;    /* Emerald Jade */
+      /* Colorful Accent Tokens from Inspiration */
+      --acc-purple: #8B5CF6;
+      --acc-purple-bg: rgba(139, 92, 246, 0.12);
+      --acc-green: #10B981;
+      --acc-green-bg: rgba(16, 185, 129, 0.12);
+      --acc-blue: #3B82F6;
+      --acc-blue-bg: rgba(59, 130, 246, 0.12);
+      --acc-pink: #EC4899;
+      --acc-pink-bg: rgba(236, 72, 153, 0.12);
+      --acc-amber: #F59E0B;
+      --acc-amber-bg: rgba(245, 158, 11, 0.12);
 
-      --navy: #0E1726;
-      --green: #107E3E;
-      --amber: #B45309;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 3px rgba(30, 35, 42, 0.04), 0 1px 2px rgba(30, 35, 42, 0.02);
-      --shadow-md: 0 4px 14px rgba(30, 35, 42, 0.06);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+
+      --shadow-glass: 0 12px 36px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.02);
+      --shadow-glass-hover: 0 16px 44px rgba(15, 23, 42, 0.07), 0 4px 10px rgba(15, 23, 42, 0.03);
     }
 
     * {
@@ -44,230 +49,564 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 60px;
-    }
-
-    /* Minimalist Header */
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 24px;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(224, 215, 245, 0.7) 0px, transparent 55%),
+        radial-gradient(at 100% 0%, rgba(210, 235, 250, 0.75) 0px, transparent 50%),
+        radial-gradient(at 50% 40%, rgba(248, 232, 238, 0.55) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(220, 245, 235, 0.7) 0px, transparent 55%),
+        radial-gradient(at 0% 100%, rgba(235, 225, 250, 0.7) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      padding: 24px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .brand-title {
-      font-size: 20px;
+    /* Master App Outer Container */
+    .app-shell {
+      width: 100%;
+      max-width: 1440px;
+      display: flex;
+      gap: 24px;
+    }
+
+    /* ======================================================== */
+    /* LEFT SIDEBAR NAVIGATION */
+    /* ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-glass-box {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 18px;
       font-weight: 800;
-      color: var(--navy);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-name-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Sidebar Navigation Menu */
+    .nav-glass-panel {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 16px 12px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-category-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-subtle);
+      padding: 10px 12px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-item-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      letter-spacing: -0.3px;
     }
 
-    .badge {
+    .nav-count-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--text-muted);
+    }
+
+    .nav-item.active .nav-count-pill {
+      background: var(--acc-purple-bg);
+      color: var(--acc-purple);
+    }
+
+    /* User Profile Card at Bottom of Sidebar */
+    .sidebar-user-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EC4899, #8B5CF6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .user-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-glass-reset {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
-      background: #EBE6DC;
-      color: var(--navy);
-    }
-
-    .brand-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .btn {
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 14px;
+      padding: 8px 10px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
     }
 
-    .btn-outline {
-      background: var(--card);
-      border-color: var(--border-dark);
-      color: var(--text);
+    .btn-glass-reset:hover {
+      background: #F8FAFC;
+      color: var(--text-main);
+      border-color: rgba(0,0,0,0.1);
     }
 
-    .btn-outline:hover {
-      background: #EFEBE1;
+    /* ======================================================== */
+    /* MAIN DASHBOARD CONTENT AREA */
+    /* ======================================================== */
+    main.main-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    /* Main Container */
-    main {
-      max-width: 1140px;
-      margin: 24px auto 0;
-      padding: 0 24px;
-    }
-
-    /* Architecture Flow Banner */
-    .arch-flow-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .arch-flow-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+    /* Top Glass Header Bar */
+    header.top-glass-bar {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-glass);
     }
 
-    .flow-chain {
+    .search-glass-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 12px;
+      padding: 8px 14px;
+      width: 320px;
+      transition: all 0.15s ease;
+    }
+
+    .search-glass-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--acc-purple);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    }
+
+    .search-glass-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    .kbd-shortcut {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      background: rgba(0, 0, 0, 0.05);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .top-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .glass-action-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .flow-node {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 10px;
       padding: 6px 12px;
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-
-    .flow-arrow {
-      color: var(--text-subtle);
+      font-size: 11px;
       font-weight: 700;
-      font-size: 13px;
+      color: var(--text-muted);
+      cursor: default;
     }
 
-    /* Top Executive KPI Grid */
-    .kpi-grid {
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 6px #10B981;
+    }
+
+    /* ======================================================== */
+    /* 4 TOP GLASS METRIC CARDS */
+    /* ======================================================== */
+    .metric-grid-4 {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
     }
 
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
+    .glass-metric-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-glass);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: all 0.2s ease;
     }
 
-    .kpi-lbl {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
+    .glass-metric-card:hover {
+      background: var(--glass-card-hover);
+      box-shadow: var(--shadow-glass-hover);
+      transform: translateY(-2px);
     }
 
-    .kpi-val {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin: 4px 0;
-      color: var(--navy);
+    .metric-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    .kpi-sub {
+    .metric-label {
       font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
-    /* Section Controls */
-    .controls-row {
+    .metric-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .metric-trend {
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trend-up {
+      color: #059669;
+    }
+
+    /* ======================================================== */
+    /* CENTER ARCHITECTURE PROGRESS WAVE VISUALIZER */
+    /* ======================================================== */
+    .visualizer-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .visualizer-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       margin-bottom: 16px;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .section-heading {
+    .visualizer-title-wrap h2 {
       font-size: 16px;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .visualizer-stat-big {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .visualizer-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.8px;
+    }
+
+    .visualizer-pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Glowing Wave Area Chart (SVG) */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      margin-top: 6px;
+    }
+
+    .chart-container svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* 5-Layer Wave Legend Grid */
+    .wave-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .legend-node {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .legend-node-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .legend-node-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-left: 14px;
+    }
+
+    /* ======================================================== */
+    /* 5 FROSTED GLASS LAYER CARDS & CHECKLISTS */
+    /* ======================================================== */
+    .section-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* Collapsible Layer Cards */
-    .layer-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
+    .layer-card-glass {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-glass);
       overflow: hidden;
       transition: all 0.2s ease;
     }
 
-    .layer-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-dark);
+    .layer-card-glass:hover {
+      box-shadow: var(--shadow-glass-hover);
+      border-color: rgba(255, 255, 255, 1);
     }
 
-    .card-head {
-      padding: 16px 20px;
+    .layer-head {
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       user-select: none;
-      background: var(--card);
       gap: 16px;
+      transition: background 0.15s ease;
     }
 
-    .card-head:hover {
-      background: #FCFAF6;
+    .layer-head:hover {
+      background: rgba(255, 255, 255, 0.45);
     }
 
-    .card-title-group {
+    .layer-title-group {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -275,476 +614,612 @@
       min-width: 0;
     }
 
-    .chevron-indicator {
-      font-size: 11px;
-      color: var(--text-subtle);
+    .chevron-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--text-muted);
       transition: transform 0.2s ease;
-      width: 14px;
-      text-align: center;
       flex-shrink: 0;
     }
 
-    .layer-card.expanded .chevron-indicator {
+    .layer-card-glass.expanded .chevron-box {
       transform: rotate(90deg);
-      color: var(--navy);
+      background: #FFFFFF;
+      color: var(--text-main);
     }
 
-    .layer-badge {
+    .layer-chip-badge {
       font-size: 11px;
       font-weight: 800;
-      color: #FFF;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
       flex-shrink: 0;
     }
 
-    .card-title {
+    .layer-name-text {
       font-size: 15px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--text-main);
       letter-spacing: -0.2px;
     }
 
-    .card-head-right {
+    .layer-head-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-shrink: 0;
     }
 
-    .mini-bar-wrap {
-      width: 110px;
-      height: 7px;
-      background: #ECE7DC;
+    .glass-bar-track {
+      width: 120px;
+      height: 8px;
+      background: rgba(0, 0, 0, 0.06);
       border-radius: 4px;
       overflow: hidden;
       position: relative;
     }
 
-    .mini-bar-fill {
+    .glass-bar-fill {
       height: 100%;
       border-radius: 4px;
       transition: width 0.35s ease;
     }
 
-    .percentage-callout {
-      font-size: 14px;
+    .layer-pct-text {
+      font-size: 15px;
       font-weight: 800;
-      min-width: 80px;
+      min-width: 85px;
       text-align: right;
       letter-spacing: -0.3px;
     }
 
     /* Expandable Body */
-    .card-body {
+    .layer-body {
       display: none;
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
-      background: #FDFCF9;
+      padding: 0 22px 22px;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+      background: rgba(255, 255, 255, 0.3);
     }
 
-    .layer-card.expanded .card-body {
+    .layer-card-glass.expanded .layer-body {
       display: block;
     }
 
-    .card-desc {
+    .layer-desc-text {
       font-size: 13px;
       color: var(--text-muted);
-      margin: 14px 0 10px;
-      line-height: 1.45;
+      margin: 14px 0 12px;
+      line-height: 1.5;
     }
 
-    .layer-metrics-banner {
+    .layer-meta-strip {
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .layer-track {
-      width: 100%;
-      height: 6px;
-      background: #ECE7DC;
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .layer-track-fill {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.35s ease;
-    }
-
-    .checklist-title {
-      font-size: 11px;
+    .meta-bold {
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--text-main);
     }
 
-    .checklist {
+    .checklist-container {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .check-item {
+    .task-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: var(--radius-md);
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: all 0.15s ease;
       user-select: none;
     }
 
-    .check-item:hover {
-      background: #F5EFE4;
-      border-color: var(--border-dark);
+    .task-row:hover {
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transform: translateX(2px);
     }
 
-    .check-item.done {
-      background: #F2F8F4;
-      border-color: #BBE1C8;
+    .task-row.done {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(16, 185, 129, 0.25);
     }
 
-    .custom-checkbox {
-      width: 19px;
-      height: 19px;
-      border: 2px solid var(--border-dark);
-      border-radius: 4px;
+    .custom-check {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       transition: all 0.15s ease;
-      background: #FFF;
-      font-size: 12px;
+      background: #FFFFFF;
+      font-size: 11px;
       font-weight: 800;
+      color: transparent;
     }
 
-    .check-item.done .custom-checkbox {
-      background: var(--green);
-      border-color: var(--green);
-      color: #FFF;
+    .task-row.done .custom-check {
+      background: #10B981;
+      border-color: #10B981;
+      color: #FFFFFF;
     }
 
-    .check-text {
+    .task-title {
       flex: 1;
       min-width: 0;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--text-main);
       line-height: 1.4;
     }
 
-    .check-item.done .check-text {
-      color: var(--navy);
+    .task-row.done .task-title {
+      color: var(--text-main);
     }
 
-    .weight-chip {
+    .weight-pill {
       font-size: 11px;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: 4px;
+      border-radius: 6px;
       flex-shrink: 0;
       letter-spacing: 0.2px;
     }
 
-    .weight-chip.pending {
-      background: #EAE4D6;
-      color: var(--navy);
-      border: 1px solid #DCD3C0;
-    }
-
-    .weight-chip.done {
-      background: #D4EEDC;
-      color: var(--green);
-      border: 1px solid #A6DDB4;
-    }
-
-    .status-chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 3px;
+    .weight-pill.pending {
+      background: rgba(0, 0, 0, 0.05);
       color: var(--text-muted);
-      background: #ECE7DD;
+    }
+
+    .weight-pill.done {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
-    .check-item.done .status-chip {
-      background: #D8EFE0;
-      color: var(--green);
+    .status-pill.pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: #D97706;
     }
 
-    /* Bottom Summary Table */
-    .summary-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-top: 28px;
-      box-shadow: var(--shadow-sm);
+    .status-pill.done {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
     }
 
-    .table-container {
-      width: 100%;
-      overflow-x: auto;
-      margin-top: 14px;
-    }
-
-    table.clean-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      text-align: left;
-    }
-
-    table.clean-table th {
-      padding: 10px 14px;
-      background: var(--card-alt);
-      font-weight: 700;
-      color: var(--navy);
-      border-bottom: 2px solid var(--border);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    table.clean-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    table.clean-table tr:hover td {
-      background: #FAF7F0;
-    }
-
-    /* Critical Database Notice Alert */
-    .db-alert {
-      background: #FEF3C7;
-      border: 1px solid #F59E0B;
-      border-radius: var(--radius-sm);
-      padding: 12px 16px;
-      font-size: 12px;
-      color: #92400E;
-      margin-top: 14px;
+    /* ======================================================== */
+    /* BOTTOM INSIGHTS BANNER (Inspiration Style) */
+    /* ======================================================== */
+    .bottom-insight-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-glass);
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .insight-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .insight-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+
+    .insight-text-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .insight-text-box p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .kpi-grid {
+    @media (max-width: 1100px) {
+      .app-shell {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+      }
+      .metric-grid-4 {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .wave-legend-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    @media (max-width: 600px) {
-      .kpi-grid {
+    @media (max-width: 650px) {
+      body {
+        padding: 12px;
+      }
+      .metric-grid-4 {
         grid-template-columns: 1fr;
       }
-      .card-head {
+      .layer-head {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
       }
-      .card-head-right {
+      .layer-head-right {
         width: 100%;
         justify-content: space-between;
       }
-      .mini-bar-wrap {
-        flex: 1;
-        max-width: 120px;
+      .wave-legend-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-glass-box {
+        width: 100%;
+      }
+      header.top-glass-bar {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
-  
-    /* Single Featured KPI Card */
-    .single-kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
-    }
-    .single-kpi-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-dark);
-    }
-    .single-kpi-title {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--navy);
-    }
-    .single-kpi-badge {
-      font-size: 11px;
-      font-weight: 700;
-      background: #E8F4EC;
-      color: var(--green);
-      padding: 2px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.3px;
-    }
-    .single-kpi-val {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.8px;
-      line-height: 1;
-    }
-    .single-kpi-track {
-      width: 100%;
-      height: 10px;
-      background: #ECE7DC;
-      border-radius: 5px;
-      overflow: hidden;
-      margin: 12px 0 10px;
-      position: relative;
-    }
-    .single-kpi-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--c-curriculum), var(--c-frontend));
-      border-radius: 5px;
-      transition: width 0.35s ease;
-    }
-
   </style>
 </head>
 <body>
 
-  <!-- Minimal Header -->
-  <header>
-    <div class="header-inner">
-      <div>
-        <div class="brand-title">
-          <span>Tales of Wisdom</span>
-          <span class="badge">FYP 2026–2027</span>
-        </div>
-        <div class="brand-sub">Aleena Memon (2380107) & Rauf Shahid (2380131) • Supervised by Laviza Asif</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:12px;color:var(--text-muted);" id="save-pill">✓ Saved locally</span>
-        <button class="btn btn-outline" onclick="resetToAuditedBaseline()">↺ Reset to Audited Baseline (42%)</button>
-      </div>
-    </div>
-  </header>
+  <div class="app-shell">
 
-  <main>
-
-    <!-- Architecture System Flow Banner with Sleek Overall Progress -->
-    <div class="arch-flow-box">
-      <div class="arch-flow-title">
-        <span>🏛️ Verified 5-Layer System Architecture Flow (Direct Codebase Audit)</span>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:12px;font-weight:700;color:var(--text-muted);">OVERALL PROGRESS:</span>
-          <span style="font-size:16px;color:var(--c-curriculum);font-weight:800;" id="kpi-overall-val">42.0% / 100%</span>
-        </div>
-      </div>
-      <div style="width:100%;height:8px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:8px 0 14px;position:relative;">
-        <div id="kpi-overall-bar" style="height:100%;width:42%;background:var(--c-curriculum);border-radius:4px;transition:width 0.35s ease;"></div>
-      </div>
-      <div class="flow-chain">
-        <div class="flow-node" style="border-left: 3px solid var(--c-curriculum);">📚 1. Curriculum & Pedagogy (15%)</div>
-        <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-rag);">🤖 2. AI Narrative RAG (20%)</div>
-        <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-game);">🎮 3. Game Logic Engine (15%)</div>
-        <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-backend);">⚙️ 4. Backend & DB (25%)</div>
-        <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-frontend);">🎨 5. Frontend & 3D WebGL (25%)</div>
-      </div>
-    </div>
-
-    <!-- Executive KPI Grid -->
-        <!-- Dedicated Single KPI Progress Card -->
-    <div class="single-kpi-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="single-kpi-title">Overall System Completion</span>
-          <span class="single-kpi-badge">Audited Baseline</span>
-        </div>
-        <div class="single-kpi-val" id="single-kpi-val">
-          42.0% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 100%</span>
+    <!-- ======================================================== -->
+    <!-- LEFT SIDEBAR -->
+    <!-- ======================================================== -->
+    <aside class="sidebar">
+      <!-- Brand Glass Header -->
+      <div class="brand-glass-box">
+        <div class="brand-icon-logo">✦</div>
+        <div class="brand-name-group">
+          <div class="brand-name">
+            Tales of Wisdom
+            <span class="brand-badge">FYP</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-subtle);">2026–2027 Engineering</div>
         </div>
       </div>
 
-      <div class="single-kpi-track">
-        <div id="single-kpi-bar" class="single-kpi-fill" style="width: 42%;"></div>
+      <!-- Navigation Links Panel -->
+      <nav class="nav-glass-panel">
+        <div class="nav-category-title">SYSTEM ARCHITECTURE</div>
+        
+        <div class="nav-item active" onclick="scrollToSection('visualizer')">
+          <div class="nav-item-left">
+            <span>🏛️</span>
+            <span>Overview</span>
+          </div>
+          <span class="nav-count-pill" id="nav-overall-pct">42.0%</span>
+        </div>
+
+        <div class="nav-item" onclick="scrollToSection('card-curriculum')">
+          <div class="nav-item-left">
+            <span>📚</span>
+            <span>Curriculum</span>
+          </div>
+          <span class="nav-count-pill">15%</span>
+        </div>
+
+        <div class="nav-item" onclick="scrollToSection('card-rag')">
+          <div class="nav-item-left">
+            <span>🤖</span>
+            <span>AI Narrative RAG</span>
+          </div>
+          <span class="nav-count-pill">20%</span>
+        </div>
+
+        <div class="nav-item" onclick="scrollToSection('card-game')">
+          <div class="nav-item-left">
+            <span>🎮</span>
+            <span>Game Logic</span>
+          </div>
+          <span class="nav-count-pill">15%</span>
+        </div>
+
+        <div class="nav-item" onclick="scrollToSection('card-backend')">
+          <div class="nav-item-left">
+            <span>⚙️</span>
+            <span>Backend & DB</span>
+          </div>
+          <span class="nav-count-pill">25%</span>
+        </div>
+
+        <div class="nav-item" onclick="scrollToSection('card-frontend')">
+          <div class="nav-item-left">
+            <span>🎨</span>
+            <span>Frontend & 3D</span>
+          </div>
+          <span class="nav-count-pill">25%</span>
+        </div>
+
+        <div class="nav-category-title" style="margin-top:10px;">ACTIONS</div>
+        
+        <div class="nav-item" onclick="expandAll(true)">
+          <div class="nav-item-left">
+            <span>▼</span>
+            <span>Expand All Layers</span>
+          </div>
+        </div>
+
+        <div class="nav-item" onclick="expandAll(false)">
+          <div class="nav-item-left">
+            <span>▲</span>
+            <span>Collapse All</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- User Profile & Reset Card -->
+      <div class="sidebar-user-card">
+        <div class="user-info-row">
+          <div class="user-avatar">AM</div>
+          <div class="user-text">
+            <div class="user-name">Aleena & Rauf</div>
+            <div class="user-role">Supervised by Laviza Asif</div>
+          </div>
+        </div>
+        <button class="btn-glass-reset" onclick="resetToAuditedBaseline()">
+          <span>↺</span>
+          <span>Reset to Audited (42%)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ======================================================== -->
+    <main class="main-content">
+
+      <!-- Top Header Glass Bar -->
+      <header class="top-glass-bar">
+        <div class="search-glass-box">
+          <span style="color:var(--text-subtle);">🔍</span>
+          <input type="text" id="deliverable-search" placeholder="Search deliverables, schemas, sh..." oninput="handleSearch(this.value)">
+          <span class="kbd-shortcut">⌘K</span>
+        </div>
+
+        <div class="top-actions-group">
+          <div class="glass-action-pill">
+            <span class="status-dot"></span>
+            <span>Neon pgvector Cloud: Active</span>
+          </div>
+
+          <div class="glass-action-pill" id="save-pill">
+            <span>✓ Saved locally</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 4 Top Metric Glass Cards (Inspiration Replica) -->
+      <div class="metric-grid-4">
+        
+        <!-- Card 1: Overall Progress -->
+        <div class="glass-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Overall Project Progress</span>
+            <div class="metric-icon-box" style="background:var(--acc-purple-bg);color:var(--acc-purple);">⚡</div>
+          </div>
+          <div class="metric-value" id="top-overall-val">42.0%</div>
+          <div class="metric-trend trend-up">
+            <span>↑ Audited Baseline</span>
+            <span style="color:var(--text-subtle);font-weight:400;margin-left:4px;">(Target 100%)</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Deliverables Done -->
+        <div class="glass-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Audited Deliverables</span>
+            <div class="metric-icon-box" style="background:var(--acc-green-bg);color:var(--acc-green);">✓</div>
+          </div>
+          <div class="metric-value" id="top-tasks-val">17 <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 29</span></div>
+          <div class="metric-trend trend-up">
+            <span id="top-tasks-pct">↑ 58.6% of tasks</span>
+            <span style="color:var(--text-subtle);font-weight:400;margin-left:4px;">(12 pending)</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Architecture Layers -->
+        <div class="glass-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Architecture Coverage</span>
+            <div class="metric-icon-box" style="background:var(--acc-blue-bg);color:var(--acc-blue);">🏛️</div>
+          </div>
+          <div class="metric-value">5 <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 5</span></div>
+          <div class="metric-trend trend-up">
+            <span>↑ 100% Core Layers</span>
+            <span style="color:var(--text-subtle);font-weight:400;margin-left:4px;">active in code</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Mid-Term Target -->
+        <div class="glass-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Mid-Term Viva Milestone</span>
+            <div class="metric-icon-box" style="background:var(--acc-pink-bg);color:var(--acc-pink);">🎯</div>
+          </div>
+          <div class="metric-value" id="top-midterm-val">84.0%</div>
+          <div class="metric-trend trend-up">
+            <span id="top-days-left">Target • 1 Dec 2026</span>
+          </div>
+        </div>
+
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted);">
-        <span id="single-kpi-tasks">✓ 17 of 29 Core Deliverables Verified</span>
-        <span id="single-kpi-status" style="font-weight:600;color:var(--green);">● Active Baseline: 42.0% of FYP</span>
+      <!-- Center Architecture Progress Wave Visualizer -->
+      <section class="visualizer-card" id="visualizer">
+        <div class="visualizer-header">
+          <div class="visualizer-title-wrap">
+            <h2>Architecture Weightage & Completion Trajectory</h2>
+            <div class="visualizer-stat-big">
+              <span class="visualizer-number" id="vis-stat-num">42.0%</span>
+              <span class="visualizer-pill-tag">↑ Verified Audited State</span>
+            </div>
+          </div>
+
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);background:rgba(255,255,255,0.7);padding:6px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.05);">
+            5 Decoupled Engineering Tiers
+          </div>
+        </div>
+
+        <!-- Smooth Glowing Area Wave (SVG) -->
+        <div class="chart-container">
+          <svg viewBox="0 0 1000 140" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.35"/>
+                <stop offset="70%" stop-color="#3B82F6" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2A6F97"/>
+                <stop offset="25%" stop-color="#8B5CF6"/>
+                <stop offset="50%" stop-color="#EC4899"/>
+                <stop offset="75%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+            
+            <!-- Shaded Gradient Area below curve -->
+            <path id="chart-area" d="M 0,90 Q 120,40 250,55 T 500,68 T 750,42 T 1000,82 L 1000,140 L 0,140 Z" fill="url(#waveGrad)"/>
+
+            <!-- Main Glowing Line -->
+            <path id="chart-line" d="M 0,90 Q 120,40 250,55 T 500,68 T 750,42 T 1000,82" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Interactive Highlight Nodes across the 5 Layers -->
+            <circle cx="100" cy="62" r="5" fill="#2A6F97" stroke="#FFF" stroke-width="2.5"/>
+            <circle cx="325" cy="56" r="5" fill="#8B5CF6" stroke="#FFF" stroke-width="2.5"/>
+            <circle cx="550" cy="68" r="5" fill="#EC4899" stroke="#FFF" stroke-width="2.5"/>
+            <circle cx="750" cy="42" r="6" fill="#F59E0B" stroke="#FFF" stroke-width="3"/>
+            <circle cx="920" cy="76" r="5" fill="#10B981" stroke="#FFF" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- 5 Layer Metrics Legend -->
+        <div class="wave-legend-grid">
+          <div class="legend-node">
+            <div class="legend-node-header">
+              <span class="legend-dot" style="background:#2A6F97;"></span>
+              <span>1. Curriculum (15%)</span>
+            </div>
+            <div class="legend-node-val" id="leg-val-1">50.0% Done (+7.5%)</div>
+          </div>
+
+          <div class="legend-node">
+            <div class="legend-node-header">
+              <span class="legend-dot" style="background:#8B5CF6;"></span>
+              <span>2. AI RAG (20%)</span>
+            </div>
+            <div class="legend-node-val" id="leg-val-2">45.0% Done (+9.0%)</div>
+          </div>
+
+          <div class="legend-node">
+            <div class="legend-node-header">
+              <span class="legend-dot" style="background:#EC4899;"></span>
+              <span>3. Game Logic (15%)</span>
+            </div>
+            <div class="legend-node-val" id="leg-val-3">40.0% Done (+6.0%)</div>
+          </div>
+
+          <div class="legend-node">
+            <div class="legend-node-header">
+              <span class="legend-dot" style="background:#F59E0B;"></span>
+              <span>4. Backend & DB (25%)</span>
+            </div>
+            <div class="legend-node-val" id="leg-val-4">54.0% Done (+13.5%)</div>
+          </div>
+
+          <div class="legend-node">
+            <div class="legend-node-header">
+              <span class="legend-dot" style="background:#10B981;"></span>
+              <span>5. Frontend & 3D (25%)</span>
+            </div>
+            <div class="legend-node-val" id="leg-val-5">24.0% Done (+6.0%)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Title -->
+      <div class="section-header-bar">
+        <div class="section-title">
+          <span>⚡ 5 Verified Architecture Layers & Deliverables</span>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);">
+          Total Project: 100%
+        </div>
       </div>
-    </div>
 
-    <div class="controls-row">
-      <div class="section-heading">
-        <span>⚡ 5 Verified Architecture Layers & Deliverable Checklists</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button class="btn btn-outline" onclick="expandAll(true)">Expand All</button>
-        <button class="btn btn-outline" onclick="expandAll(false)">Collapse All</button>
-      </div>
-    </div>
+      <!-- Mount Container where 5 Layer Cards are rendered -->
+      <div id="layers-mount"></div>
 
-    <!-- Container where the 5 Collapsible Layer Cards are Rendered -->
-    <div id="layers-mount"></div>
-
-
-
-    <!-- Summary Architecture Table -->
-    <div class="summary-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">📊 Layer Weightage & Progress Ledger</h3>
-        <span style="font-size:12px;font-weight:700;color:var(--c-curriculum);">AUDITED PROGRESS = 42.0%</span>
-      </div>
-      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-        Mathematical contribution = (Layer Done %) × (Layer Weight %) $
-ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
+      <!-- Bottom Insights Glass Card (Inspiration Style) -->
+      <div class="bottom-insight-card">
+        <div class="insight-left">
+          <div class="insight-icon-box">💡</div>
+          <div class="insight-text-box">
+            <h4>Academic & Engineering Insights</h4>
+            <p>Your team has verified <strong>17 of 29 core deliverables</strong> across all 5 architectural tiers, reaching <strong>84.0%</strong> of the Mid-Term Viva requirement.</p>
+          </div>
+        </div>
+        <button class="btn-glass-reset" style="width:auto;padding:8px 16px;" onclick="resetToAuditedBaseline()">
+          ↺ Reset Baseline (42%)
+        </button>
       </div>
 
-      <div class="table-container">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th style="width:40px;">#</th>
-              <th>Architecture Layer</th>
-              <th>Technical Scope in Codebase</th>
-              <th style="width:110px;">Tasks Done</th>
-              <th style="width:90px;">Layer Weight</th>
-              <th style="width:110px;">Layer Done %</th>
-              <th style="width:220px;">Contribution to FYP</th>
-              <th style="width:110px;">Status</th>
-            </tr>
-          </thead>
-          <tbody id="summary-table-body"></tbody>
-        </table>
-      </div>
-    </div>
+    </main>
 
-  </main>
+  </div>
 
   <script>
     // =============================================================
@@ -757,7 +1232,8 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         name: "1. Curriculum & Pedagogy Layer",
         role: "Textbook extraction, Bloom's Taxonomy, Beat Trio loop & Diagnostic onboarding",
         color: "#2A6F97",
-        weight: 15.0, // 15% of system
+        badgeBg: "rgba(42, 111, 151, 0.12)",
+        weight: 15.0,
         desc: "Pedagogical foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, Beat Trio mapping (Learn -> Apply -> Test), and the 5-question psychometric onboarding diagnostic.",
         items: [
           { id: "curr-1", text: "Extract & split real textbook chapters into structured Markdown (Parts 1 to 4, 11,000+ lines)", weight: 2.5, defaultDone: true },
@@ -772,8 +1248,9 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         key: "rag",
         name: "2. AI Narrative RAG Layer",
         role: "PostgreSQL pgvector (book.js), Nomic embeddings & Socratic Server Action",
-        color: "#7209B7",
-        weight: 20.0, // 20% of system
+        color: "#8B5CF6",
+        badgeBg: "rgba(139, 92, 246, 0.12)",
+        weight: 20.0,
         desc: "Ground-truth RAG retrieval engine: 768-dimension pgvector book table, Python nomic-embed-text embedding pipeline, and Next.js Server Action with cosine similarity search & Gemini 3.8 prompt injection.",
         items: [
           { id: "rag-1", text: "PostgreSQL pgvector schema table (book.js) with 768-dimension vector support", weight: 3.0, defaultDone: true },
@@ -788,8 +1265,9 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         key: "game",
         name: "3. Game Logic Engine",
         role: "Struggle Score (S), Shadow threshold (M), Dynamic XP, IP & Persona engine",
-        color: "#D94E34",
-        weight: 15.0, // 15% of system
+        color: "#EC4899",
+        badgeBg: "rgba(236, 72, 153, 0.12)",
+        weight: 15.0,
         desc: "Mathematical behavioral engine: Struggle Delta calculation, Shadow Meter (0-100 clamp at 40), dynamic Domain XP/IP reward logic, and persona classification engine with anxiety clamping.",
         items: [
           { id: "game-1", text: "Mathematical formulation of Struggle Score (S) & Shadow Meter threshold (M)", weight: 2.0, defaultDone: true },
@@ -804,8 +1282,9 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         key: "backend",
         name: "4. Backend & Database Architecture",
         role: "Neon PostgreSQL, Drizzle ORM (17 tables), Scholar Auth, OTP verification & Password reset",
-        color: "#C97A1E",
-        weight: 25.0, // 25% of system
+        color: "#F59E0B",
+        badgeBg: "rgba(245, 158, 11, 0.12)",
+        weight: 25.0,
         desc: "Serverless data & auth services: 17 Drizzle ORM relational schema tables with 7 migrations, secure bcrypt signup/login sessions, Nodemailer OTP verification, and full password reset flow.",
         items: [
           { id: "be-1", text: "Neon PostgreSQL setup with Drizzle ORM (17 relational schema tables & 7 migrations)", weight: 4.0, defaultDone: true },
@@ -821,8 +1300,9 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         key: "frontend",
         name: "5. Frontend & 3D WebGL Layer",
         role: "Next.js 14 client shell, Particle Galaxy, Living Parchment Book & 3D Avatars",
-        color: "#107E3E",
-        weight: 25.0, // 25% of system
+        color: "#10B981",
+        badgeBg: "rgba(16, 185, 129, 0.12)",
+        weight: 25.0,
         desc: "Interactive WebGL & presentation tier: Next.js 14 client shell, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, and base 3D models for Male & Female avatars.",
         items: [
           { id: "fe-1", text: "Next.js 14 client shell, screen routing, and golden cosmic UI system", weight: 1.5, defaultDone: true },
@@ -838,9 +1318,9 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
     ];
 
     // =============================================================
-    // STATE MANAGEMENT (LOCAL STORAGE PERSISTENCE)
+    // STATE PERSISTENCE (LOCAL STORAGE)
     // =============================================================
-    const STORAGE_KEY = "tales_of_wisdom_audit_42pct_v2";
+    const STORAGE_KEY = "tales_of_wisdom_liquid_glass_v1";
 
     function getDefaultChecked() {
       const defaults = {};
@@ -921,6 +1401,26 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
       }
     }
 
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function handleSearch(query) {
+      const q = (query || "").toLowerCase().trim();
+      SYSTEM_LAYERS.forEach(l => {
+        l.items.forEach(it => {
+          const rowEl = document.getElementById("task-row-" + it.id);
+          if (rowEl) {
+            const matches = !q || it.text.toLowerCase().includes(q) || l.name.toLowerCase().includes(q);
+            rowEl.style.display = matches ? "flex" : "none";
+          }
+        });
+      });
+    }
+
     // =============================================================
     // PROGRESS CALCULATIONS
     // =============================================================
@@ -981,35 +1481,42 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
     function renderApp() {
       const data = calculateProgress();
 
-      // Overall System Progress in Top Banner & Single KPI Card
-      const overallValEl = document.getElementById("kpi-overall-val");
-      if (overallValEl) {
-        overallValEl.textContent = `${data.totalSystemEarned.toFixed(1)}% / 100%`;
-      }
-      const overallBar = document.getElementById("kpi-overall-bar");
-      if (overallBar) {
-        overallBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
+      // Top 4 Metric Cards
+      const overallValEl = document.getElementById("top-overall-val");
+      if (overallValEl) overallValEl.textContent = `${data.totalSystemEarned.toFixed(1)}%`;
+
+      const navOverallEl = document.getElementById("nav-overall-pct");
+      if (navOverallEl) navOverallEl.textContent = `${data.totalSystemEarned.toFixed(1)}%`;
+
+      const visStatNum = document.getElementById("vis-stat-num");
+      if (visStatNum) visStatNum.textContent = `${data.totalSystemEarned.toFixed(1)}%`;
+
+      const topTasksVal = document.getElementById("top-tasks-val");
+      if (topTasksVal) {
+        topTasksVal.innerHTML = `${data.totalChecked} <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ ${data.totalItems}</span>`;
       }
 
-      // Single Featured KPI Card
-      const singleValEl = document.getElementById("single-kpi-val");
-      if (singleValEl) {
-        singleValEl.innerHTML = `${data.totalSystemEarned.toFixed(1)}% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 100%</span>`;
-      }
-      const singleBar = document.getElementById("single-kpi-bar");
-      if (singleBar) {
-        singleBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
-      }
-      const singleTasksEl = document.getElementById("single-kpi-tasks");
-      if (singleTasksEl) {
-        singleTasksEl.textContent = `✓ ${data.totalChecked} of ${data.totalItems} Core Deliverables Verified`;
-      }
-      const singleStatusEl = document.getElementById("single-kpi-status");
-      if (singleStatusEl) {
-        singleStatusEl.textContent = `● Progress: ${data.totalSystemEarned.toFixed(1)}% of FYP`;
+      const topTasksPct = document.getElementById("top-tasks-pct");
+      if (topTasksPct) {
+        const pct = ((data.totalChecked / data.totalItems) * 100).toFixed(1);
+        topTasksPct.textContent = `↑ ${pct}% of tasks`;
       }
 
-      // Render the 5 Layer Cards
+      const topMidtermVal = document.getElementById("top-midterm-val");
+      if (topMidtermVal) {
+        const pctOfMid = ((data.totalSystemEarned / 50) * 100).toFixed(1);
+        topMidtermVal.textContent = `${pctOfMid}%`;
+      }
+
+      // Legend in Visualizer Card
+      data.layers.forEach((l, idx) => {
+        const legEl = document.getElementById("leg-val-" + (idx + 1));
+        if (legEl) {
+          legEl.textContent = `${l.compPct.toFixed(1)}% Done (+${l.earned.toFixed(1)}%)`;
+        }
+      });
+
+      // Render 5 Layer Cards
       const mount = document.getElementById("layers-mount");
       if (!mount) return;
 
@@ -1018,52 +1525,43 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
         const isExpanded = !!state.expandedCards[l.key];
 
         html += `
-          <div class="layer-card ${isExpanded ? 'expanded' : ''}" id="card-${l.key}">
-            <!-- Header bar (Always visible) -->
-            <div class="card-head" onclick="toggleCardCollapse('${l.key}')">
-              <div class="card-title-group">
-                <div class="chevron-indicator">▶</div>
-                <span class="layer-badge" style="background:${l.color};">${l.weight}% WEIGHT</span>
-                <span class="card-title">${l.name}</span>
+          <div class="layer-card-glass ${isExpanded ? 'expanded' : ''}" id="card-${l.key}">
+            <!-- Header bar -->
+            <div class="layer-head" onclick="toggleCardCollapse('${l.key}')">
+              <div class="layer-title-group">
+                <div class="chevron-box">▶</div>
+                <span class="layer-chip-badge" style="background:${l.badgeBg};color:${l.color};">${l.weight}% WEIGHT</span>
+                <span class="layer-name-text">${l.name}</span>
               </div>
-              <div class="card-head-right">
-                <div class="mini-bar-wrap">
-                  <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
+              <div class="layer-head-right">
+                <div class="glass-bar-track">
+                  <div class="glass-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
                 </div>
-                <span class="percentage-callout" style="color:${l.color};">${l.compPct.toFixed(1)}% Done</span>
+                <span class="layer-pct-text" style="color:${l.color};">${l.compPct.toFixed(1)}% Done</span>
               </div>
             </div>
 
             <!-- Expandable Body -->
-            <div class="card-body">
-              <div class="card-desc">${l.desc}</div>
-              <div class="layer-metrics-banner">
-                <span>Layer Weight: <strong>${l.weight}% of Total System</strong></span>
+            <div class="layer-body">
+              <div class="layer-desc-text">${l.desc}</div>
+              <div class="layer-meta-strip">
+                <span>Architecture Weight: <strong class="meta-bold">${l.weight}% of Total System</strong></span>
                 <span>•</span>
-                <span>Layer Completion: <strong>${l.compPct.toFixed(1)}%</strong></span>
+                <span>Layer Completion: <strong class="meta-bold">${l.compPct.toFixed(1)}%</strong></span>
                 <span>•</span>
-                <span>Contribution to FYP: <strong style="color:var(--green);">${l.earned.toFixed(1)}% / ${l.weight}%</strong></span>
+                <span>Contribution to FYP: <strong style="color:#059669;font-weight:800;">+${l.earned.toFixed(1)}% / ${l.weight}%</strong></span>
               </div>
 
-              <div class="layer-track">
-                <div class="layer-track-fill" style="width:${l.compPct}%;background:${l.color};"></div>
-              </div>
-
-              <div class="checklist-title">
-                <span>Verified Deliverables (${l.checkedCount} of ${l.totalCount} completed • ${l.earned.toFixed(1)}% of FYP earned)</span>
-                <span style="font-size:10px;color:var(--text-subtle);">CLICK ITEM TO TOGGLE</span>
-              </div>
-
-              <div class="checklist">
+              <div class="checklist-container">
                 ${l.items.map(it => {
                   return `
-                    <div class="check-item ${it.isDone ? 'done' : ''}" onclick="toggleCheck('${it.id}', event)">
-                      <div class="custom-checkbox">${it.isDone ? '✓' : ''}</div>
-                      <div class="check-text">${it.text}</div>
-                      <span class="weight-chip ${it.isDone ? 'done' : 'pending'}">
+                    <div class="task-row ${it.isDone ? 'done' : ''}" id="task-row-${it.id}" onclick="toggleCheck('${it.id}', event)">
+                      <div class="custom-check">✓</div>
+                      <div class="task-title">${it.text}</div>
+                      <span class="weight-pill ${it.isDone ? 'done' : 'pending'}">
                         ${it.isDone ? `✓ +${it.weight.toFixed(1)}% Earned` : `+${it.weight.toFixed(1)}% FYP`}
                       </span>
-                      <span class="status-chip">${it.isDone ? 'Done' : 'Pending'}</span>
+                      <span class="status-pill ${it.isDone ? 'done' : 'pending'}">${it.isDone ? 'Done' : 'Pending'}</span>
                     </div>
                   `;
                 }).join("")}
@@ -1074,48 +1572,6 @@ ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
       });
 
       mount.innerHTML = html;
-
-      // Render Summary Table
-      renderSummaryTable(data.layers);
-    }
-
-    function renderSummaryTable(layers) {
-      const tbody = document.getElementById("summary-table-body");
-      if (!tbody) return;
-
-      tbody.innerHTML = layers.map(l => {
-        let statusBadge = "";
-        if (l.status === "Completed") {
-          statusBadge = `<span class="badge" style="background:#D8EFE0;color:var(--green);font-size:11px;">Completed</span>`;
-        } else if (l.status === "In Progress") {
-          statusBadge = `<span class="badge" style="background:#FEF4DE;color:var(--amber);font-size:11px;">In Progress</span>`;
-        } else {
-          statusBadge = `<span class="badge" style="background:#ECE7DD;color:var(--text-muted);font-size:11px;">Not Started</span>`;
-        }
-
-        return `
-          <tr>
-            <td style="font-weight:700;color:var(--navy);">${l.id}</td>
-            <td style="font-weight:700;color:${l.color};">${l.name}</td>
-            <td style="font-size:12px;color:var(--text-muted);">${l.role}</td>
-            <td style="font-weight:600;">${l.checkedCount} / ${l.totalCount}</td>
-            <td style="font-weight:800;color:var(--navy);">${l.weight.toFixed(1)}%</td>
-            <td style="font-weight:800;color:${l.color};">${l.compPct.toFixed(1)}%</td>
-            <td>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="mini-bar-wrap" style="flex:1;">
-                  <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
-                </div>
-                <span style="font-weight:800;font-size:12px;color:var(--navy);min-width:45px;">+${l.earned.toFixed(1)}%</span>
-              </div>
-              <div style="font-size:11px;color:var(--text-subtle);margin-top:2px;">
-                Contributing ${l.earned.toFixed(1)}% / ${l.weight.toFixed(1)}% of FYP
-              </div>
-            </td>
-            <td>${statusBadge}</td>
-          </tr>
-        `;
-      }).join("");
     }
 
     function initApp() {
