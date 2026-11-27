@@ -1083,15 +1083,15 @@
           </div>
         </div>
 
-        <!-- Card 4: Mid-Term Target -->
+        <!-- Card 4: Final-Term Target (FYP-1) -->
         <div class="glass-metric-card">
           <div class="metric-card-top">
-            <span class="metric-label">Mid-Term Viva Milestone</span>
+            <span class="metric-label">Final-Term Target (FYP-1)</span>
             <div class="metric-icon-box" style="background:var(--acc-pink-bg);color:var(--acc-pink);">🎯</div>
           </div>
-          <div class="metric-value" id="top-midterm-val">84.0%</div>
+          <div class="metric-value" id="top-finalterm-val">50.0%</div>
           <div class="metric-trend trend-up">
-            <span id="top-days-left">Target • 1 Dec 2026</span>
+            <span id="top-finalterm-sub">Current 42.0% • Only 8.0% to Goal</span>
           </div>
         </div>
 
@@ -1209,7 +1209,7 @@
           <div class="insight-icon-box">💡</div>
           <div class="insight-text-box">
             <h4>Academic & Engineering Insights</h4>
-            <p>Your team has verified <strong>17 of 29 core deliverables</strong> across all 5 architectural tiers, reaching <strong>84.0%</strong> of the Mid-Term Viva requirement.</p>
+            <p id="insight-summary-text">Your team has verified <strong>17 of 29 core deliverables</strong> across all 5 architectural tiers, securing <strong>42.0% total progress</strong> (only 8.0% to the 50% Final-Term target).</p>
           </div>
         </div>
         <button class="btn-glass-reset" style="width:auto;padding:8px 16px;" onclick="resetToAuditedBaseline()">
@@ -1502,10 +1502,28 @@
         topTasksPct.textContent = `↑ ${pct}% of tasks`;
       }
 
-      const topMidtermVal = document.getElementById("top-midterm-val");
-      if (topMidtermVal) {
-        const pctOfMid = ((data.totalSystemEarned / 50) * 100).toFixed(1);
-        topMidtermVal.textContent = `${pctOfMid}%`;
+      const topFinaltermVal = document.getElementById("top-finalterm-val");
+      if (topFinaltermVal) {
+        topFinaltermVal.textContent = "50.0%";
+      }
+
+      const topFinaltermSub = document.getElementById("top-finalterm-sub");
+      if (topFinaltermSub) {
+        const rem = (50 - data.totalSystemEarned).toFixed(1);
+        if (data.totalSystemEarned >= 50) {
+          topFinaltermSub.innerHTML = `<span>✓ Target Reached! (+${(data.totalSystemEarned - 50).toFixed(1)}% Ahead)</span>`;
+        } else {
+          topFinaltermSub.innerHTML = `<span>Current ${data.totalSystemEarned.toFixed(1)}% • Only ${rem}% to Goal</span>`;
+        }
+      }
+
+      const insightSummary = document.getElementById("insight-summary-text");
+      if (insightSummary) {
+        const rem = (50 - data.totalSystemEarned).toFixed(1);
+        const remText = data.totalSystemEarned >= 50
+          ? `exceeding the 50% Final-Term target by +${(data.totalSystemEarned - 50).toFixed(1)}%`
+          : `only ${rem}% away from the 50% Final-Term target`;
+        insightSummary.innerHTML = `Your team has verified <strong>${data.totalChecked} of ${data.totalItems} core deliverables</strong> across all 5 architectural tiers, securing <strong>${data.totalSystemEarned.toFixed(1)}% total progress</strong> (${remText}).`;
       }
 
       // Legend in Visualizer Card
