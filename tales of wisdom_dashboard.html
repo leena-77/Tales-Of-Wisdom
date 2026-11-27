@@ -597,11 +597,17 @@
 
   <main>
 
-    <!-- Architecture System Flow Banner -->
+    <!-- Architecture System Flow Banner with Sleek Overall Progress -->
     <div class="arch-flow-box">
       <div class="arch-flow-title">
         <span>🏛️ Verified 5-Layer System Architecture Flow (Direct Codebase Audit)</span>
-        <span style="font-size:11px;color:var(--navy);font-weight:700;">CURRENT AUDITED COMPLETION: 42.0%</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);">OVERALL PROGRESS:</span>
+          <span style="font-size:16px;color:var(--c-curriculum);font-weight:800;" id="kpi-overall-val">42.0% / 100%</span>
+        </div>
+      </div>
+      <div style="width:100%;height:8px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:8px 0 14px;position:relative;">
+        <div id="kpi-overall-bar" style="height:100%;width:42%;background:var(--c-curriculum);border-radius:4px;transition:width 0.35s ease;"></div>
       </div>
       <div class="flow-chain">
         <div class="flow-node" style="border-left: 3px solid var(--c-curriculum);">📚 1. Curriculum & Pedagogy (15%)</div>
@@ -617,43 +623,6 @@
     </div>
 
     <!-- Executive KPI Grid -->
-    <div class="kpi-grid">
-      <!-- 1. Total System Completion -->
-      <div class="kpi-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="kpi-lbl">Overall Project Progress</div>
-          <span style="font-size:10px;font-weight:700;background:#EBF3FD;color:var(--c-curriculum);padding:1px 6px;border-radius:4px;">Audited Baseline</span>
-        </div>
-        <div class="kpi-val" style="color:var(--c-curriculum);" id="kpi-overall-val">42.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span></div>
-        <div style="width:100%;height:8px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:6px 0;position:relative;">
-          <div id="kpi-overall-bar" style="height:100%;width:42%;background:var(--c-curriculum);border-radius:4px;transition:width 0.35s ease;"></div>
-        </div>
-        <div class="kpi-sub" id="kpi-overall-sub">84.0% of 50% Mid-Term Target reached</div>
-      </div>
-
-      <!-- 2. Deliverables Progress -->
-      <div class="kpi-card">
-        <div class="kpi-lbl">Audited Deliverables</div>
-        <div class="kpi-val" style="color:var(--navy);" id="kpi-checked-val">17 <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 26 Done</span></div>
-        <div class="kpi-sub" id="kpi-checked-sub">9 verified deliverables remaining</div>
-      </div>
-
-      <!-- 3. Architecture Status -->
-      <div class="kpi-card">
-        <div class="kpi-lbl">Architecture Layers</div>
-        <div class="kpi-val" style="color:var(--c-rag);">5 / 5</div>
-        <div class="kpi-sub">All 5 layers actively verified in code</div>
-      </div>
-
-      <!-- 4. Mid-Term Target Deadline -->
-      <div class="kpi-card">
-        <div class="kpi-lbl">Mid-Term Viva Milestone</div>
-        <div class="kpi-val" style="color:var(--c-game);" id="kpi-days-left">--</div>
-        <div class="kpi-sub">Target • 1 December 2026</div>
-      </div>
-    </div>
-
-    <!-- Section Controls -->
     <div class="controls-row">
       <div class="section-heading">
         <span>⚡ 5 Verified Architecture Layers & Deliverable Checklists</span>
@@ -685,7 +654,8 @@
         <span style="font-size:12px;font-weight:700;color:var(--c-curriculum);">AUDITED PROGRESS = 42.0%</span>
       </div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-        Mathematical contribution = (Layer Done %) × (Layer Weight %) $ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
+        Mathematical contribution = (Layer Done %) × (Layer Weight %) $
+ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
       </div>
 
       <div class="table-container">
@@ -944,41 +914,14 @@
     function renderApp() {
       const data = calculateProgress();
 
-      // Top KPI: Overall System
+      // Overall System Progress in Top Banner
       const overallValEl = document.getElementById("kpi-overall-val");
       if (overallValEl) {
-        overallValEl.innerHTML = `${data.totalSystemEarned.toFixed(1)}% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span>`;
+        overallValEl.textContent = `${data.totalSystemEarned.toFixed(1)}% / 100%`;
       }
       const overallBar = document.getElementById("kpi-overall-bar");
       if (overallBar) {
         overallBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
-      }
-      const overallSub = document.getElementById("kpi-overall-sub");
-      if (overallSub) {
-        if (data.totalSystemEarned >= 50) {
-          overallSub.innerHTML = `<span style="color:var(--green);font-weight:700;">✓ 50% Mid-Term Target achieved!</span>`;
-        } else {
-          const pctOfMidterm = ((data.totalSystemEarned / 50) * 100).toFixed(1);
-          overallSub.textContent = `${pctOfMidterm}% of 50% Mid-Term Target reached`;
-        }
-      }
-
-      // KPI: Deliverables
-      const checkedValEl = document.getElementById("kpi-checked-val");
-      if (checkedValEl) {
-        checkedValEl.innerHTML = `${data.totalChecked} <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ ${data.totalItems} Done</span>`;
-      }
-      const checkedSubEl = document.getElementById("kpi-checked-sub");
-      if (checkedSubEl) {
-        checkedSubEl.textContent = `${data.totalItems - data.totalChecked} verified deliverables pending`;
-      }
-
-      // KPI: Deadline Countdown
-      const deadline = new Date("2026-12-01");
-      const rem = Math.round((deadline - new Date()) / (1000 * 60 * 60 * 24));
-      const daysLeftEl = document.getElementById("kpi-days-left");
-      if (daysLeftEl) {
-        daysLeftEl.textContent = rem > 0 ? `${rem} days` : "Target Date";
       }
 
       // Render the 5 Layer Cards
