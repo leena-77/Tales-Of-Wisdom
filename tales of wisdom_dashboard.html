@@ -3,44 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tales of Wisdom — FYP Progress & Gantt Dashboard</title>
+  <title>Tales of Wisdom — 5-Layer Engineering Architecture Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #F8F6F0;
+      --bg: #F8F5EE;
       --card: #FFFFFF;
-      --card-alt: #FBF9F5;
-      --border: #E8E3D8;
-      --border-dark: #D4CBBC;
-      --text: #1C1B18;
-      --text-muted: #6B685F;
-      --text-subtle: #969286;
-      --navy: #162B4D;
-      --navy-light: #234275;
-      --amber: #B87322;
-      --amber-bg: #FEF6EB;
-      --green: #227346;
-      --green-bg: #ECF8F0;
-      --red: #A32D2D;
-      --red-bg: #FDF0F0;
-      --blue: #2A78D6;
-      --teal: #1BAF7A;
-      --purple: #6250D6;
-      --coral: #E34948;
-      --pink: #E87BA4;
-      --gold: #EDA100;
-      --shadow-sm: 0 1px 3px rgba(28, 27, 24, 0.04), 0 4px 12px rgba(28, 27, 24, 0.02);
-      --shadow-md: 0 4px 16px rgba(28, 27, 24, 0.06);
-      --radius: 10px;
-      --radius-sm: 6px;
+      --card-alt: #FAF7F0;
+      --border: #E8E2D5;
+      --border-dark: #D8D0C0;
+      --text: #1E232A;
+      --text-muted: #5C6470;
+      --text-subtle: #8A92A0;
+
+      /* Layer Semantic Colors */
+      --c-frontend: #1E6091;  /* Deep Blue */
+      --c-ai: #6A4C93;        /* Royal Purple */
+      --c-game: #D94E34;      /* Crimson / Coral */
+      --c-backend: #C97A1E;   /* Warm Amber / Bronze */
+      --c-db: #1A754C;        /* Emerald / Forest */
+
+      --navy: #0E1726;
+      --green: #107E3E;
+      --amber: #B45309;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(30, 35, 42, 0.04), 0 1px 2px rgba(30, 35, 42, 0.02);
+      --shadow-md: 0 4px 12px rgba(30, 35, 42, 0.06);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
@@ -48,32 +47,32 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      font-size: 14px;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 80px;
+      padding-bottom: 60px;
     }
 
-    /* Minimal Top Header */
+    /* Minimalist Header */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
     }
+
     .header-inner {
-      max-width: 1200px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
+
     .brand-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--navy);
       display: flex;
@@ -81,322 +80,350 @@
       gap: 10px;
       letter-spacing: -0.3px;
     }
-    .brand-title span.badge {
+
+    .badge {
       font-size: 11px;
       font-weight: 700;
-      background: #ECE7DD;
-      color: var(--navy);
-      padding: 2px 8px;
+      text-transform: uppercase;
+      padding: 3px 8px;
       border-radius: 4px;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
+      letter-spacing: 0.5px;
+      background: #EBE6DC;
+      color: var(--navy);
     }
 
-    /* 2 Main Tabs Navigation */
-    .main-nav {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 24px;
-      display: flex;
-      gap: 10px;
-      border-bottom: 2px solid var(--border);
-    }
-    .nav-btn {
-      padding: 12px 24px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      border: none;
-      background: transparent;
+    .brand-sub {
+      font-size: 13px;
       color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
       transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--border-dark);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #EFEBE1;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+    }
+
+    /* Architecture Flow Banner */
+    .arch-flow-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arch-flow-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .flow-chain {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-    .nav-btn:hover {
-      color: var(--navy);
-    }
-    .nav-btn.active {
-      color: var(--navy);
-      border-bottom-color: var(--navy);
+      flex-wrap: wrap;
     }
 
-    /* Content Area */
-    main {
-      max-width: 1200px;
-      margin: 24px auto;
-      padding: 0 24px;
-    }
-    .page-view {
-      display: none;
-    }
-    .page-view.active {
-      display: block;
-      animation: fadeIn 0.15s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .flow-node {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
     }
 
-    /* KPI Summary Cards */
+    .flow-arrow {
+      color: var(--text-subtle);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Top Executive KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 16px;
       margin-bottom: 24px;
     }
+
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
+
     .kpi-lbl {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
       text-transform: uppercase;
+      color: var(--text-muted);
       letter-spacing: 0.5px;
     }
+
     .kpi-val {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 800;
-      color: var(--navy);
+      letter-spacing: -0.8px;
       margin: 4px 0;
-      font-feature-settings: "tnum";
+      color: var(--navy);
     }
+
     .kpi-sub {
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* Division Switcher (Layers vs Milestones) */
-    .switcher-row {
+    /* Controls bar */
+    .controls-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
-      flex-wrap: wrap;
       gap: 12px;
-    }
-    .toggle-pill-wrap {
-      display: inline-flex;
-      background: #ECE7DE;
-      padding: 4px;
-      border-radius: 8px;
-      gap: 4px;
-    }
-    .toggle-pill-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 18px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .toggle-pill-btn.active {
-      background: var(--card);
-      color: var(--navy);
-      font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
     }
 
-    /* Collapsible Section Cards */
-    .section-card {
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Collapsible Layer Cards */
+    .layer-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 12px;
-      transition: all 0.15s ease;
       overflow: hidden;
+      transition: all 0.2s ease;
     }
-    .section-card:hover {
+
+    .layer-card:hover {
+      box-shadow: var(--shadow-md);
       border-color: var(--border-dark);
     }
+
     .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       cursor: pointer;
       user-select: none;
-      background: #FFFFFF;
-      transition: background 0.12s ease;
-      gap: 12px;
-      flex-wrap: wrap;
+      background: var(--card);
+      gap: 16px;
     }
+
     .card-head:hover {
-      background: var(--card-alt);
+      background: #FCFAF6;
     }
+
     .card-title-group {
       display: flex;
       align-items: center;
       gap: 12px;
       flex: 1;
-      min-width: 260px;
+      min-width: 0;
     }
+
     .chevron-indicator {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ECE7DD;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--navy);
+      font-size: 11px;
+      color: var(--text-subtle);
       transition: transform 0.2s ease;
+      width: 14px;
+      text-align: center;
       flex-shrink: 0;
     }
-    .section-card.expanded .chevron-indicator {
+
+    .layer-card.expanded .chevron-indicator {
       transform: rotate(90deg);
+      color: var(--navy);
     }
-    .tag-badge {
-      font-family: 'JetBrains Mono', monospace;
+
+    .layer-badge {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      color: #FFF;
       padding: 3px 8px;
       border-radius: 4px;
-      color: #FFF;
-      background: var(--navy);
+      letter-spacing: 0.4px;
       flex-shrink: 0;
     }
+
     .card-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--navy);
+      letter-spacing: -0.2px;
     }
-    .layer-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
+
     .card-head-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .mini-bar-wrap {
-      width: 100px;
-      height: 6px;
-      background: #ECE7DC;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.3s ease;
-    }
-    .percentage-callout {
-      font-size: 15px;
-      font-weight: 800;
-      font-feature-settings: "tnum";
-      min-width: 75px;
-      text-align: right;
+      gap: 14px;
+      flex-shrink: 0;
     }
 
-    /* Collapsible Body Container */
-    .card-collapsible-body {
+    .mini-bar-wrap {
+      width: 100px;
+      height: 7px;
+      background: #ECE7DC;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    .percentage-callout {
+      font-size: 14px;
+      font-weight: 800;
+      min-width: 75px;
+      text-align: right;
+      letter-spacing: -0.3px;
+    }
+
+    /* Collapsible Body */
+    .card-body {
       display: none;
       padding: 0 20px 20px;
       border-top: 1px solid var(--border);
-      background: #FFFFFF;
-      animation: expandDown 0.18s ease-out;
+      background: #FDFCF9;
     }
-    .section-card.expanded .card-collapsible-body {
+
+    .layer-card.expanded .card-body {
       display: block;
-    }
-    @keyframes expandDown {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .card-desc {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-muted);
       margin: 14px 0 10px;
       line-height: 1.45;
     }
 
-    /* Clean Full Progress Bar inside expanded body */
-    .bar-track {
+    .layer-metrics-banner {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .layer-track {
       width: 100%;
-      height: 8px;
+      height: 6px;
       background: #ECE7DC;
       border-radius: 4px;
       overflow: hidden;
-      margin: 8px 0 16px;
-      position: relative;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 16px;
     }
 
-    /* Checklist of Items */
+    .layer-track-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
     .checklist-title {
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      color: var(--text-muted);
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
+
     .checklist {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
+
     .check-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 8px 12px;
-      background: var(--card-alt);
+      padding: 10px 14px;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.12s ease;
       user-select: none;
     }
+
     .check-item:hover {
-      background: #F4EFE6;
+      background: #F5EFE4;
+      border-color: var(--border-dark);
     }
+
     .check-item.done {
       background: #F2F8F4;
       border-color: #BBE1C8;
     }
+
     .custom-checkbox {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border: 2px solid var(--border-dark);
       border-radius: 4px;
       display: flex;
@@ -405,283 +432,125 @@
       flex-shrink: 0;
       transition: all 0.15s ease;
       background: #FFF;
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 800;
     }
+
     .check-item.done .custom-checkbox {
       background: var(--green);
       border-color: var(--green);
       color: #FFF;
     }
+
     .check-text {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
       flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
     }
+
     .check-item.done .check-text {
       text-decoration: line-through;
       color: var(--text-muted);
     }
-    .check-chip {
+
+    .weight-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .weight-chip.pending {
+      background: #EAE4D6;
+      color: var(--navy);
+      border: 1px solid #DCD3C0;
+    }
+
+    .weight-chip.done {
+      background: #D4EEDC;
+      color: var(--green);
+      border: 1px solid #A6DDB4;
+    }
+
+    .status-chip {
       font-size: 11px;
       font-weight: 600;
-      color: var(--text-muted);
-      background: #ECE7DD;
       padding: 2px 7px;
       border-radius: 3px;
+      color: var(--text-muted);
+      background: #ECE7DD;
+      flex-shrink: 0;
     }
-    .check-item.done .check-chip {
+
+    .check-item.done .status-chip {
       background: #D8EFE0;
       color: var(--green);
     }
 
-    /* PAGE 2: GANTT & PROOF STYLING */
-    .gantt-box {
+    /* Bottom Summary Table */
+    .summary-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
+      margin-top: 28px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+    }
+
+    .table-container {
+      width: 100%;
       overflow-x: auto;
-    }
-    .gantt-header {
-      position: relative;
-      height: 26px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-    .gantt-month {
-      position: absolute;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--navy);
-      transform: translateX(-50%);
-    }
-    .gantt-row {
-      position: relative;
-      height: 38px;
-      display: flex;
-      align-items: center;
-    }
-    .gantt-lbl {
-      position: absolute;
-      left: 0;
-      width: 250px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: right;
-      padding-right: 14px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .gantt-track {
-      position: absolute;
-      left: 260px;
-      right: 0;
-      height: 100%;
-    }
-    .gantt-bar {
-      position: absolute;
-      height: 22px;
-      border-radius: 4px;
-      top: 8px;
-      overflow: hidden;
-      border: 1px solid;
-    }
-    .gantt-bar-fill {
-      height: 100%;
-      background: currentColor;
-      opacity: 0.85;
-      transition: width 0.3s ease;
-    }
-    .gantt-today {
-      position: absolute;
-      top: -26px;
-      bottom: 0;
-      width: 2px;
-      background: var(--red);
-      z-index: 10;
-      pointer-events: none;
-    }
-    .gantt-today-badge {
-      position: absolute;
-      top: -24px;
-      transform: translateX(-50%);
-      background: var(--red);
-      color: #FFF;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 3px;
-      white-space: nowrap;
-      z-index: 11;
+      margin-top: 14px;
     }
 
-    /* Subsections Below Gantt */
-    .proof-section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-    }
-    .proof-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .proof-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    /* Tables */
-    .clean-table {
+    table.clean-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-    }
-    .clean-table th {
-      background: var(--card-alt);
-      color: var(--navy);
-      font-weight: 700;
       text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
     }
-    .clean-table td {
+
+    table.clean-table th {
+      padding: 10px 14px;
+      background: var(--card-alt);
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid var(--border);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.clean-table td {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
-    .clean-table tr:last-child td {
-      border-bottom: none;
+
+    table.clean-table tr:hover td {
+      background: #FAF7F0;
     }
 
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-    .status-done { background: var(--green-bg); color: var(--green); }
-    .status-progress { background: #DBEAFE; color: #1D4ED8; }
-    .status-pending { background: #E2E8F0; color: #475569; }
-
-    /* Formula Box */
-    .formula-banner {
-      background: #F4EFE6;
-      border-left: 4px solid var(--navy);
-      padding: 14px 18px;
-      border-radius: 4px;
-      margin-bottom: 20px;
-    }
-    .formula-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-top: 4px;
-    }
-
-    .btn {
-      padding: 6px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border-dark);
-      color: var(--text);
-    }
-    .btn-outline:hover {
-      background: var(--card-alt);
-    }
-  
-    /* ======================================================== */
-    /* RESPONSIVE DESIGN (ZOOM IN/OUT & MULTI-DEVICE SUPPORT) */
-    /* ======================================================== */
-    .table-container {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 10px;
-    }
-
-    /* Large tablets and zoom levels (around 992px) */
-    @media (max-width: 992px) {
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .card-head {
-        padding: 14px 18px;
-      }
-      .mini-bar-wrap {
-        width: 70px;
-      }
     }
 
-    /* Small tablets, landscape phones & high zoom levels (around 768px) */
-    @media (max-width: 768px) {
-      .header-inner {
-        padding: 12px 18px;
-      }
-      .brand-title {
-        font-size: 16px;
-      }
-      .main-nav {
-        padding: 0 16px;
-        gap: 6px;
-      }
-      .nav-btn {
-        padding: 10px 16px;
-        font-size: 13px;
-      }
-      main {
-        padding: 0 16px;
-        margin: 18px auto;
-      }
-      .switcher-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-      }
-      .toggle-pill-wrap {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-      }
-      .toggle-pill-btn {
-        width: 100%;
-        text-align: center;
-        padding: 8px 12px;
+    @media (max-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
       }
       .card-head {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
-      }
-      .card-title-group {
-        width: 100%;
-        min-width: 0;
       }
       .card-head-right {
         width: 100%;
@@ -691,136 +560,7 @@
         flex: 1;
         max-width: 120px;
       }
-      .percentage-callout {
-        min-width: auto;
-      }
-      .proof-section, .gantt-box {
-        padding: 16px;
-      }
     }
-
-    /* Mobile screens & extra high zoom (around 520px and below) */
-    @media (max-width: 520px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 10px 14px;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .kpi-card {
-        padding: 14px 16px;
-      }
-      .kpi-val {
-        font-size: 24px;
-      }
-      .main-nav {
-        padding: 0 12px;
-      }
-      .nav-btn {
-        padding: 9px 12px;
-        font-size: 12px;
-      }
-      main {
-        padding: 0 12px;
-      }
-      .section-card {
-        margin-bottom: 10px;
-      }
-      .card-head {
-        padding: 12px 14px;
-      }
-      .card-collapsible-body {
-        padding: 0 14px 14px;
-      }
-      .check-item {
-        padding: 7px 10px;
-        gap: 9px;
-      }
-      .check-text {
-        font-size: 12px;
-      }
-      .clean-table th, .clean-table td {
-        padding: 8px 10px;
-        font-size: 11px;
-      }
-    }
-
-  
-    /* Fair Task Weightage & Metric Badges */
-    .check-text-group {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .check-text-title {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.4;
-      font-weight: 500;
-    }
-    .check-item.done .check-text-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-    .check-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .metric-pill {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 3px;
-      letter-spacing: 0.2px;
-    }
-    .metric-pill.ms-share {
-      background: #EAE4D6;
-      color: var(--navy);
-      border: 1px solid #DCD3C0;
-    }
-    .metric-pill.layer-share {
-      background: #E5E9F2;
-      color: #2C4D75;
-      border: 1px solid #CDD7E6;
-    }
-    .metric-pill.proj-share {
-      background: #EBE6DB;
-      color: var(--text-subtle);
-    }
-    .check-right-col {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .weight-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .weight-badge.pending {
-      background: #EDE6D8;
-      color: #7D6B53;
-      border: 1px solid #DDD3C1;
-    }
-    .weight-badge.done {
-      background: #D4EEDC;
-      color: #177843;
-      border: 1px solid #A6DDB4;
-    }
-
   </style>
 </head>
 <body>
@@ -842,446 +582,201 @@
     </div>
   </header>
 
-  <!-- 2 Main Tabs Navigation -->
-  <nav class="main-nav">
-    <button class="nav-btn active" id="tab-btn-1" onclick="switchPage('page-progress')">
-      ⚡ 1. Progress & Checklists
-    </button>
-    <button class="nav-btn" id="tab-btn-2" onclick="switchPage('page-gantt')">
-      📅 2. Gantt Chart & Weightage Proof
-    </button>
-  </nav>
-
   <main>
 
-    <!-- ======================================================== -->
-    <!-- PAGE 1: PROGRESS & CHECKLISTS (TOGGLE LAYERS / MILESTONES) -->
-    <!-- ======================================================== -->
-    <section id="page-progress" class="page-view active">
+    <!-- Architecture System Flow Banner -->
+    <div class="arch-flow-box">
+      <div class="arch-flow-title">
+        <span>🏛️ 5-Layer System Architecture Flow (Directly from Project Blueprint)</span>
+        <span style="font-size:11px;color:var(--navy);font-weight:700;">TOTAL SYSTEM = 100%</span>
+      </div>
+      <div class="flow-chain">
+        <div class="flow-node" style="border-left: 3px solid #1E232A;">👤 Player</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-frontend);">🎨 1. Frontend & 3D (30%)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-backend);">⚙️ 2. Backend Core (15%)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-game);">🎮 3. Game Engine (20%)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-ai);">🤖 4. FastAPI AI & Ollama (25%)</div>
+        <div class="flow-arrow">➔</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-db);">🗄️ 5. PostgreSQL + pgvector (10%)</div>
+      </div>
+    </div>
 
-      <!-- Tangible, Sensible KPI Top Strip -->
-      <div class="kpi-grid">
-        <!-- 1. 50% Mid-Term Target with Dedicated Bar -->
-        <div class="kpi-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div class="kpi-lbl">50% Mid-Term Target</div>
-            <span style="font-size:10px;font-weight:700;background:#FEF6EB;color:var(--amber);padding:1px 6px;border-radius:4px;">Mid-Term Viva</span>
-          </div>
-          <div class="kpi-val" style="color:var(--amber);" id="kpi-midpoint-val">0.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 50%</span></div>
-          <div style="width:100%;height:7px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:6px 0;position:relative;">
-            <div id="kpi-midpoint-bar" style="height:100%;width:0%;background:var(--amber);border-radius:4px;transition:width 0.35s ease;"></div>
-          </div>
-          <div class="kpi-sub" id="kpi-midpoint-sub">0.0% of mid-term milestone reached</div>
+    <!-- Executive KPI Grid -->
+    <div class="kpi-grid">
+      <!-- 1. Total System Completion -->
+      <div class="kpi-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="kpi-lbl">Overall System Completion</div>
+          <span style="font-size:10px;font-weight:700;background:#EBF3FD;color:var(--c-frontend);padding:1px 6px;border-radius:4px;">100% Target</span>
         </div>
-
-        <!-- 2. Final-Term Target (100%) with Dedicated Bar -->
-        <div class="kpi-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div class="kpi-lbl">Final-Term Target</div>
-            <span style="font-size:10px;font-weight:700;background:#ECF8F0;color:var(--green);padding:1px 6px;border-radius:4px;">Final Viva</span>
-          </div>
-          <div class="kpi-val" style="color:var(--green);" id="kpi-final-val">0.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span></div>
-          <div style="width:100%;height:7px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:6px 0;position:relative;">
-            <div id="kpi-final-bar" style="height:100%;width:0%;background:var(--green);border-radius:4px;transition:width 0.35s ease;"></div>
-          </div>
-          <div class="kpi-sub" id="kpi-tasks-count">0 of 57 deliverables verified</div>
+        <div class="kpi-val" style="color:var(--c-frontend);" id="kpi-overall-val">0.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span></div>
+        <div style="width:100%;height:8px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:6px 0;position:relative;">
+          <div id="kpi-overall-bar" style="height:100%;width:0%;background:var(--c-frontend);border-radius:4px;transition:width 0.35s ease;"></div>
         </div>
-
-        <!-- 3. Deliverables Status Count -->
-        <div class="kpi-card">
-          <div class="kpi-lbl">Deliverables Status</div>
-          <div class="kpi-val" style="color:var(--navy);" id="kpi-verified-count">0 <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">Done</span></div>
-          <div class="kpi-sub" id="kpi-pending-count">57 items pending completion</div>
-        </div>
-
-        <!-- 4. Final FYP Deadline -->
-        <div class="kpi-card">
-          <div class="kpi-lbl">FYP Target Deadline</div>
-          <div class="kpi-val" style="color:var(--coral);" id="kpi-days-left">--</div>
-          <div class="kpi-sub">Target • 1 December 2026</div>
-        </div>
+        <div class="kpi-sub" id="kpi-overall-sub">0.0% of 50% Mid-Term Target reached</div>
       </div>
 
-      <!-- Controls Row: Toggle View & Expand/Collapse All -->
-      <div class="switcher-row">
-        <div class="toggle-pill-wrap">
-          <button class="toggle-pill-btn active" id="btn-toggle-layers" onclick="setGrouping('layers')">
-            🏛️ Group by Layers (Frontend, Backend, Database, 3D, AI...)
-          </button>
-          <button class="toggle-pill-btn" id="btn-toggle-milestones" onclick="setGrouping('milestones')">
-            🎯 Group by Milestones (M1 – M13 Schedule)
-          </button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-outline" style="font-size:11px;" onclick="expandAll(true)">Expand All</button>
-          <button class="btn btn-outline" style="font-size:11px;" onclick="expandAll(false)">Collapse All</button>
-        </div>
+      <!-- 2. Deliverables Progress -->
+      <div class="kpi-card">
+        <div class="kpi-lbl">Deliverables Completed</div>
+        <div class="kpi-val" style="color:var(--navy);" id="kpi-checked-val">0 <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 25 Done</span></div>
+        <div class="kpi-sub" id="kpi-checked-sub">25 technical deliverables pending</div>
       </div>
 
-      <!-- Container where Collapsible Cards are rendered -->
-      <div id="cards-mount"></div>
-
-    </section>
-
-
-    <!-- ======================================================== -->
-    <!-- PAGE 2: GANTT CHART & WEIGHTAGE PROOF (2 DISTINCT SECTIONS) -->
-    <!-- ======================================================== -->
-    <section id="page-gantt" class="page-view">
-
-      <!-- TOP: Interactive Gantt Chart -->
-      <div class="gantt-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div>
-            <h3 style="font-size:16px;color:var(--navy);font-weight:700;">Tales of Wisdom — Project Schedule (Gantt Chart)</h3>
-            <div style="font-size:12px;color:var(--text-muted);">1 August 2026 – 31 May 2027 • 518 Scheduled Milestone Days</div>
-          </div>
-          <div style="font-size:12px;color:var(--text-muted);">
-            Solid inner bar represents <strong>actual verified progress</strong> from Page 1 checklists.
-          </div>
-        </div>
-
-        <div id="gantt-mount"></div>
+      <!-- 3. Architecture Status -->
+      <div class="kpi-card">
+        <div class="kpi-lbl">Architecture Layers</div>
+        <div class="kpi-val" style="color:var(--c-ai);">5 / 5</div>
+        <div class="kpi-sub">All core modules linked & tracked</div>
       </div>
 
-      <!-- SECTION 1 BELOW GANTT: Current Percentages of Each Milestone in Gantt -->
-      <div class="proof-section">
-        <div class="proof-title">
-          <span>📊 Section 1: Milestone Progress & Completion Ledger</span>
-        </div>
-        <div class="proof-sub">
-          Shows the live completion percentage of each milestone in the Gantt chart, calculated directly from the verified checklist items on Page 1.
-        </div>
+      <!-- 4. Mid-Term Target Deadline -->
+      <div class="kpi-card">
+        <div class="kpi-lbl">Mid-Term Viva Target</div>
+        <div class="kpi-val" style="color:var(--c-game);" id="kpi-days-left">--</div>
+        <div class="kpi-sub">Target • 1 December 2026</div>
+      </div>
+    </div>
 
-        <div class="table-container">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th style="width:50px;">#</th>
-              <th>Milestone Name</th>
-              <th>Layer</th>
-              <th>Duration</th>
-              <th>Weight %</th>
-              <th style="width:220px;">Actual Completion (from Checklist)</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="milestones-table-body"></tbody>
-        </table>
-        </div>
+    <!-- Section Controls -->
+    <div class="controls-row">
+      <div class="section-heading">
+        <span>⚡ 5 Core Architecture Layers & Engineering Deliverables</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn btn-outline" onclick="expandAll(true)">Expand All</button>
+        <button class="btn btn-outline" onclick="expandAll(false)">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- Container where the 5 Collapsible Layer Cards are Rendered -->
+    <div id="layers-mount"></div>
+
+    <!-- Summary Architecture Table -->
+    <div class="summary-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">📊 Layer Weightage & Completion Ledger</h3>
+        <span style="font-size:12px;font-weight:700;color:var(--c-frontend);">100% MATHEMATICAL CLASSIFICATION</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+        Every layer corresponds to a primary system module from our architecture blueprint with strictly defined engineering weights.
       </div>
 
-      <!-- SECTION 2 BELOW GANTT: Why Each Milestone Has a Certain Percentage (Weightage Proof) -->
-      <div class="proof-section">
-        <div class="proof-title">
-          <span>⚖️ Section 2: Mathematical Proof & Academic Weightage Justification</span>
-        </div>
-        <div class="proof-sub">
-          Detailed defense answering why each milestone has been assigned its specific percentage weightage in the FYP evaluation.
-        </div>
-
-        <!-- The Governing Mathematical Law -->
-        <div class="formula-banner">
-          <strong style="color:var(--navy);font-size:13px;">The Mathematical Weightage Formula:</strong>
-          <div class="formula-code">
-            Milestone Weightage (%) = [ Scheduled Days (End - Start + 1) / Total Project Days (518) ] × 100%
-          </div>
-          <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">
-            This formula removes subjective grading bias by proportionally anchoring each milestone's weight to the actual engineering time, architectural complexity, and cognitive load required.
-          </div>
-        </div>
-
-        <!-- Detailed Justification Table -->
-        <div class="table-container">
+      <div class="table-container">
         <table class="clean-table">
           <thead>
             <tr>
               <th style="width:40px;">#</th>
-              <th style="width:230px;">Milestone Name</th>
-              <th style="width:70px;">Days</th>
-              <th style="width:80px;">Weight %</th>
-              <th>Engineering Justification (Why this percentage is allocated)</th>
+              <th>Architecture Layer</th>
+              <th>System Role in Blueprint</th>
+              <th style="width:110px;">Tasks</th>
+              <th style="width:90px;">Weight %</th>
+              <th style="width:220px;">Actual Progress</th>
+              <th style="width:110px;">Status</th>
             </tr>
           </thead>
-          <tbody id="justification-table-body"></tbody>
+          <tbody id="summary-table-body"></tbody>
         </table>
-        </div>
-
-        <!-- Architectural Layer Roll-up Justification -->
-        <div style="margin-top:28px;">
-          <h4 style="font-size:15px;color:var(--navy);margin-bottom:8px;">Architectural Layer Roll-Up Summary</h4>
-          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
-            Grouping milestone weightages into the 6 system layers provides the macro architectural distribution:
-          </p>
-          <div class="table-container">
-          <table class="clean-table">
-            <thead>
-              <tr>
-                <th>Layer</th>
-                <th>Included Milestones</th>
-                <th>Total Scheduled Days</th>
-                <th>Layer Weight %</th>
-                <th>Architectural Justification</th>
-              </tr>
-            </thead>
-            <tbody id="layer-rollup-table-body"></tbody>
-          </table>
-          </div>
-        </div>
-
       </div>
-
-    </section>
+    </div>
 
   </main>
 
   <script>
-// =============================================================
-    // TALES OF WISDOM DATA MODEL WITH FAIR LOGICAL TASK WEIGHTS
     // =============================================================
-    const GANTT_COLORS = {
-      blue: "#2a78d6",
-      teal: "#1baf7a",
-      orange: "#eb6834",
-      purple: "#6250d6",
-      coral: "#e34948",
-      pink: "#e87ba4",
-      gold: "#eda100"
-    };
-
-    // The 13 Milestones with Fair, Logically Weighted Deliverables (Shares sum to 100% per Milestone)
-    const MILESTONES_DATA = [
+    // THE 5 CORE ARCHITECTURAL LAYERS (100% SYSTEM MODEL)
+    // =============================================================
+    const SYSTEM_LAYERS = [
       {
         id: 1,
-        name: "Requirement Analysis & Curriculum Mapping",
-        start: "2026-08-01",
-        end: "2026-09-15",
-        layer: "Planning & Content",
-        layerKey: "planning",
-        color: GANTT_COLORS.blue,
-        justification: "Requires thorough extraction of authoritative CS textbook chapter & section hierarchy, setting unambiguous IDs, tagging difficulty levels, authoring comprehensive SRS with functional/non-functional requirements, and securing formal supervisor sign-off before coding begins.",
+        key: "frontend",
+        name: "Frontend & 3D Interactive Layer",
+        role: "Player UI, Beat Trio (Learn-Apply-Test), 3D VRoid/Mixamo Avatars & HUD",
+        color: "#1E6091",
+        weight: 30, // 30% of system
+        desc: "Student-facing presentation tier: 18-screen Next.js interface, interactive Beat Trio learning cycle, WebGL 3D character pipeline with Mixamo animations, and in-game HUD telemetry.",
         items: [
-          { id: "m1-1", text: "Select and fix authoritative Computer Science textbook and primary chapter", share: 10 },
-          { id: "m1-2", text: "Construct deterministic topic tree with clear IDs and difficulty tags", share: 20 },
-          { id: "m1-3", text: "Map source text and factual concepts directly to topics", share: 15 },
-          { id: "m1-4", text: "Author Software Requirements Specification (SRS) document with Functional & Non-Functional requirements", share: 40 },
-          { id: "m1-5", text: "Obtain formal supervisor sign-off on SRS and curriculum boundaries", share: 15 }
+          { id: "fe-1", text: "Build Screen 4 Onboarding 5-question learning style diagnostic", weight: 6.0 },
+          { id: "fe-2", text: "Build Learn Screen with interleaved 60-70% factual density layout", weight: 6.0 },
+          { id: "fe-3", text: "Build Apply Screen with conversational Socratic inquiry interface", weight: 6.0 },
+          { id: "fe-4", text: "Build Test phase 3D puzzle overlay with interactive code editor", weight: 6.0 },
+          { id: "fe-5", text: "Integrate 3D VRoid avatars with Mixamo animations & in-game HUD telemetry bar", weight: 6.0 }
         ]
       },
       {
         id: 2,
-        name: "Character Pipeline (VRoid / Mixamo / R3F)",
-        start: "2026-08-15",
-        end: "2026-10-15",
-        layer: "3D & Characters",
-        layerKey: "3d",
-        color: GANTT_COLORS.teal,
-        justification: "High-effort visual engineering: modeling 3D avatars in VRoid, skeletal rigging and animation retargeting in Mixamo, loading into React Three Fiber, and coding the dynamic Zeigarnik opacity shaders for the Shadow.",
+        key: "ai",
+        name: "AI Narrative & RAG Service Layer",
+        role: "FastAPI AI Service, Ollama Cloud SLM Inference & Semantic Retrieval",
+        color: "#6A4C93",
+        weight: 25, // 25% of system
+        desc: "Intelligent pedagogical tier: FastAPI Python microservice, Ollama Cloud SLM connector, AST-aware PDF semantic concept chunking, Nomic vector embeddings, and Socratic Jinja2 prompt templates.",
         items: [
-          { id: "m2-1", text: "Model and export base Boy avatar in VRoid Studio", share: 15 },
-          { id: "m2-2", text: "Model and export base Girl avatar in VRoid Studio", share: 15 },
-          { id: "m2-3", text: "Retarget animations (idle, walk, inspect) in Mixamo and load in browser", share: 25 },
-          { id: "m2-4", text: "Configure Narrator character with Beat Trio phase accessories", share: 15 },
-          { id: "m2-5", text: "Build Shadow antagonist 3D shader with dynamic opacity control (0.0 to 1.0)", share: 30 }
+          { id: "ai-1", text: "Build FastAPI Python microservice with asynchronous request endpoints", weight: 5.0 },
+          { id: "ai-2", text: "Implement PDF text extraction & semantic heading-based chunker (200-500 words)", weight: 5.0 },
+          { id: "ai-3", text: "Generate high-dimensional vector embeddings via Nomic Embedding API", weight: 5.0 },
+          { id: "ai-4", text: "Establish Ollama Cloud / local SLM inference connector", weight: 5.0 },
+          { id: "ai-5", text: "Design Jinja2 pedagogical prompt templates & Socratic hint generators", weight: 5.0 }
         ]
       },
       {
         id: 3,
-        name: "Database Schema Design & Neon/pgvector Setup",
-        start: "2026-09-01",
-        end: "2026-09-30",
-        layer: "Database",
-        layerKey: "database",
-        color: GANTT_COLORS.orange,
-        justification: "Foundational data architecture: serverless PostgreSQL provisioning on Neon, pgvector extension configuration, Drizzle ORM schemas for users, stories, challenges, dialogue, and telemetry stats, and migration pipelines.",
+        key: "game",
+        name: "Game & Progression Engine Layer",
+        role: "Game Engine, Shadow Antagonist State Machine & Telemetry Progression",
+        color: "#D94E34",
+        weight: 20, // 20% of system
+        desc: "Behavioral learning mechanics: 3D walkable room collision boundaries, dynamic Shadow antagonist state machine with 40 residual clamp, mathematical Struggle Score delta, and Domain XP/IP formulas.",
         items: [
-          { id: "m3-1", text: "Provision managed serverless PostgreSQL instance on Neon Cloud", share: 15 },
-          { id: "m3-2", text: "Enable pgvector extension and test vector similarity distance operators", share: 25 },
-          { id: "m3-3", text: "Write Drizzle ORM schema (users, stories, challenges, dialogue, user_stats)", share: 40 },
-          { id: "m3-4", text: "Execute automated database migration scripts and seed initial topic data", share: 20 }
+          { id: "ge-1", text: "Implement mathematical Domain XP formula with Difficulty & First-Try multipliers", weight: 4.0 },
+          { id: "ge-2", text: "Implement Insight Points (IP) calculator for exploratory participation", weight: 4.0 },
+          { id: "ge-3", text: "Implement Struggle Delta formula with partial correctness tracking", weight: 4.0 },
+          { id: "ge-4", text: "Build Shadow Meter state machine (0-100 threshold with 40 residual clamp)", weight: 4.0 },
+          { id: "ge-5", text: "Implement dynamic Three.js Zeigarnik visual opacity shader for Shadow", weight: 4.0 }
         ]
       },
       {
         id: 4,
-        name: "AI Narrative Layer (Chunking, Embedding, Retrieval)",
-        start: "2026-09-15",
-        end: "2026-10-31",
-        layer: "AI & RAG",
-        layerKey: "ai",
-        color: GANTT_COLORS.purple,
-        justification: "Core RAG pipeline: PDF extraction, semantic heading-based chunking (200-500 words), high-dimensional embedding generation, and cosine similarity vector search scoped strictly by topic and chapter.",
+        key: "backend",
+        name: "Backend Core Services Layer",
+        role: "Next.js Core APIs, Authentication, Curriculum Tree & Profile Modules",
+        color: "#C97A1E",
+        weight: 15, // 15% of system
+        desc: "Central orchestration tier: NextAuth authentication with session cookies, OTP email verification, deterministic curriculum topic tree API, learning profile scoring, and secure REST endpoints.",
         items: [
-          { id: "m4-1", text: "Build PDF text extraction and automated cleaning script", share: 15 },
-          { id: "m4-2", text: "Implement heading-based semantic chunker (200-500 words per concept)", share: 25 },
-          { id: "m4-3", text: "Generate high-dimensional vector embeddings via Nomic Embedding API", share: 25 },
-          { id: "m4-4", text: "Store vectors in pgvector and verify scoped similarity retrieval accuracy", share: 35 }
+          { id: "be-1", text: "Implement user authentication with NextAuth & session cookies", weight: 3.0 },
+          { id: "be-2", text: "Build OTP email verification service with Nodemailer", weight: 3.0 },
+          { id: "be-3", text: "Build deterministic Curriculum Topic Tree & section boundaries API", weight: 3.0 },
+          { id: "be-4", text: "Build Learning Profile diagnostic scoring API & user preferences", weight: 3.0 },
+          { id: "be-5", text: "Build challenge attempt submission & progress state sync API routes", weight: 3.0 }
         ]
       },
       {
         id: 5,
-        name: "Game Logic Layer (XP, Mastery, Shadow Meter)",
-        start: "2026-10-01",
-        end: "2026-11-15",
-        layer: "Game Logic",
-        layerKey: "gamelogic",
-        color: GANTT_COLORS.coral,
-        justification: "Behavioral pedagogy engine: implementing mathematical Domain XP formulas, Insight Points (IP), Struggle Delta state machine, Shadow Meter (0-100 threshold with 40 residual clamp), and Leitner spaced-retrieval mastery loops.",
+        key: "database",
+        name: "Database & Vector Storage Layer",
+        role: "Neon PostgreSQL, pgvector Extension, Drizzle ORM Schemas & Seeding",
+        color: "#1A754C",
+        weight: 10, // 10% of system
+        desc: "Persistent data tier: serverless Neon PostgreSQL cloud instance, pgvector extension for high-dimensional vector search, Drizzle ORM TypeScript schemas, and automated migration pipelines.",
         items: [
-          { id: "m5-1", text: "Implement Domain XP formula with Difficulty & First-Try generation multipliers", share: 20 },
-          { id: "m5-2", text: "Implement Insight Points (IP) calculator for Phase 1 & Phase 2 engagement", share: 15 },
-          { id: "m5-3", text: "Implement Struggle Delta formula (wrong attempts, time, partial correctness)", share: 20 },
-          { id: "m5-4", text: "Implement Shadow Meter state machine (0 to 100 with 40 residual clamp)", share: 20 },
-          { id: "m5-5", text: "Implement Spaced-Retrieval mastery logic and badge eligibility rules", share: 15 },
-          { id: "m5-6", text: "Write comprehensive unit tests validating progression formulas", share: 10 }
-        ]
-      },
-      {
-        id: 6,
-        name: "3D Test-Phase Environment (Room Blueprints)",
-        start: "2026-10-15",
-        end: "2026-12-15",
-        layer: "3D & Characters",
-        layerKey: "3d",
-        color: GANTT_COLORS.teal,
-        justification: "Complex spatial environment: walkable 3D rooms with keyboard/mouse navigation, bounding-box collision detection, interactive clickable puzzle pedestals, multi-room blueprint switching, and Shadow confrontation triggers.",
-        items: [
-          { id: "m6-1", text: "Build walkable 3D room environment with keyboard/mouse navigation", share: 25 },
-          { id: "m6-2", text: "Implement collision boundaries preventing avatar clipping through walls", share: 20 },
-          { id: "m6-3", text: "Add clickable puzzle pedestals that open challenge modal overlays", share: 20 },
-          { id: "m6-4", text: "Design two reusable room blueprints (The Kingdom and The Archive)", share: 20 },
-          { id: "m6-5", text: "Wire Shadow antagonist visual confrontation trigger when meter reaches 100", share: 15 }
-        ]
-      },
-      {
-        id: 7,
-        name: "Prompt Architecture & LLM Integration",
-        start: "2026-11-01",
-        end: "2026-12-01",
-        layer: "AI & RAG",
-        layerKey: "ai",
-        color: GANTT_COLORS.purple,
-        justification: "Pedagogical prompt engineering: Jinja2 structured system prompts, local SLM (Ollama) inference connection, pre-generation batch pipelines with fact-checking, and tiered Socratic hint generators.",
-        items: [
-          { id: "m7-1", text: "Design Jinja2 system prompt templates for varied narrative styles", share: 20 },
-          { id: "m7-2", text: "Establish reliable inference connector to Ollama Cloud / local SLM", share: 25 },
-          { id: "m7-3", text: "Build batch script to generate and pre-store stories in PostgreSQL", share: 25 },
-          { id: "m7-4", text: "Generate, sample, and fact-check all stories for Chapter 1", share: 15 },
-          { id: "m7-5", text: "Prepare tiered puzzle and Socratic hint bank", share: 15 }
-        ]
-      },
-      {
-        id: 8,
-        name: "Backend API Development & Authentication",
-        start: "2026-12-01",
-        end: "2026-12-30",
-        layer: "Backend",
-        layerKey: "backend",
-        color: GANTT_COLORS.orange,
-        justification: "Secure web services: NextAuth authentication with HTTP-only cookies, OTP email verification flow, secure REST routes for story retrieval, challenge submission, and transaction-safe progress updates.",
-        items: [
-          { id: "m8-1", text: "Implement user authentication with NextAuth and session cookies", share: 25 },
-          { id: "m8-2", text: "Build OTP email verification service with nodemailer", share: 20 },
-          { id: "m8-3", text: "Build stored-story delivery API route (/api/stories)", share: 25 },
-          { id: "m8-4", text: "Build challenge attempt submission and progress update API routes", share: 30 }
-        ]
-      },
-      {
-        id: 9,
-        name: "Frontend: Beat Trio Screens & HUD Components",
-        start: "2027-01-01",
-        end: "2027-02-15",
-        layer: "Frontend",
-        layerKey: "frontend",
-        color: GANTT_COLORS.blue,
-        justification: "Critical student-facing UI: Onboarding learning style diagnostic, Learn phase story reader (60-70% factual density), Apply phase Socratic conversational interface, Test phase puzzle modal with code editor, and live HUD telemetry bar.",
-        items: [
-          { id: "m9-1", text: "Build Screen 4 Onboarding 5-question learning style diagnostic", share: 15 },
-          { id: "m9-2", text: "Build Learn Screen with interleaved 60-70% factual density layout", share: 25 },
-          { id: "m9-3", text: "Build Apply Screen with conversational Socratic inquiry interface", share: 25 },
-          { id: "m9-4", text: "Build Test phase puzzle overlay with interactive code editor", share: 25 },
-          { id: "m9-5", text: "Build in-game HUD telemetry bar (XP, Level, Shadow Meter, Insight Points)", share: 10 }
-        ]
-      },
-      {
-        id: 10,
-        name: "End-to-End System Integration",
-        start: "2027-02-15",
-        end: "2027-03-15",
-        layer: "Integration & QA",
-        layerKey: "integration",
-        color: GANTT_COLORS.pink,
-        justification: "Cross-tier unification: binding frontend UI to backend APIs, connecting challenge attempts directly to game logic context, verifying Shadow confrontation triggering, and confirming real-time telemetry persistence.",
-        items: [
-          { id: "m10-1", text: "Wire complete Beat Trio journey (Learn -> Apply -> Test) front-to-back", share: 35 },
-          { id: "m10-2", text: "Connect Test phase challenge attempts directly to game logic context", share: 25 },
-          { id: "m10-3", text: "Verify Shadow confrontation loop and scaffolding problem resolution", share: 20 },
-          { id: "m10-4", text: "Confirm student XP, Level, and Badges persist reliably in Neon database", share: 20 }
-        ]
-      },
-      {
-        id: 11,
-        name: "System Testing & Refinement",
-        start: "2027-03-15",
-        end: "2027-04-15",
-        layer: "Integration & QA",
-        layerKey: "integration",
-        color: GANTT_COLORS.pink,
-        justification: "Quality assurance and robustness: end-to-end integration test execution, WebGL 60 FPS performance profiling across varying GPUs, multi-browser compatibility testing, and critical bug remediation.",
-        items: [
-          { id: "m11-1", text: "Execute formal software engineering test plan across all modules", share: 35 },
-          { id: "m11-2", text: "Conduct WebGL 60 FPS performance audit on standard student hardware", share: 25 },
-          { id: "m11-3", text: "Verify cross-browser compatibility (Chrome, Firefox, Edge, Safari)", share: 20 },
-          { id: "m11-4", text: "Fix reported issues and close project bug tracker", share: 20 }
-        ]
-      },
-      {
-        id: 12,
-        name: "Final Documentation & Report Preparation",
-        start: "2027-04-01",
-        end: "2027-05-10",
-        layer: "Planning & Content",
-        layerKey: "planning",
-        color: GANTT_COLORS.blue,
-        justification: "Academic thesis deliverables: authoring chapters 1-6 in university format, producing complete architecture/ERD/sequence diagrams, validating literature review citations against the 7 foundational papers, and supervisor review.",
-        items: [
-          { id: "m12-1", text: "Draft final report chapters 1 through 6 in IEEE/university format", share: 50 },
-          { id: "m12-2", text: "Compile complete system architecture, sequence, and database ERD diagrams", share: 25 },
-          { id: "m12-3", text: "Verify citations and academic justification across 7 foundational papers", share: 25 }
-        ]
-      },
-      {
-        id: 13,
-        name: "Final Presentation & Viva Preparation",
-        start: "2027-05-10",
-        end: "2027-05-31",
-        layer: "Planning & Content",
-        layerKey: "planning",
-        color: GANTT_COLORS.blue,
-        justification: "Final examination readiness: designing viva slide deck, recording fallback demo video walkthroughs, and conducting simulated defense rehearsals covering architectural rationale and theoretical foundations.",
-        items: [
-          { id: "m13-1", text: "Design formal viva defense presentation slide deck", share: 35 },
-          { id: "m13-2", text: "Record live system demo walkthrough and prepare offline backup video", share: 35 },
-          { id: "m13-3", text: "Conduct mock viva Q&A defense rehearsals (Aleena & Rauf)", share: 30 }
+          { id: "db-1", text: "Provision managed serverless PostgreSQL instance on Neon Cloud", weight: 2.0 },
+          { id: "db-2", text: "Enable pgvector extension & configure cosine similarity distance queries", weight: 2.0 },
+          { id: "db-3", text: "Write Drizzle ORM schemas (users, topics, textbook_chunks, attempts)", weight: 2.0 },
+          { id: "db-4", text: "Implement automated database migration & rollback pipeline", weight: 2.0 },
+          { id: "db-5", text: "Execute seed scripts for textbook concepts, test challenges & metadata", weight: 2.0 }
         ]
       }
     ];
 
-    // Architectural Layer definitions
-    const LAYERS_DEF = [
-      { key: "frontend", name: "Frontend Layer (Beat Trio & HUD)", desc: "User interfaces: Onboarding, Learn interleaved story reader, Socratic Apply dialogue, and in-game HUD telemetry.", color: GANTT_COLORS.blue },
-      { key: "3d", name: "3D & Character Pipeline", desc: "VRoid 3D avatars, Mixamo animations, 3D Ancient Codex mesh, walkable room blueprints, and Zeigarnik opacity shaders.", color: GANTT_COLORS.teal },
-      { key: "database", name: "Database & Vector Architecture", desc: "Neon Cloud PostgreSQL, pgvector extension, Drizzle ORM schemas, and data migration pipelines.", color: GANTT_COLORS.orange },
-      { key: "backend", name: "Backend Services & Auth", desc: "Next.js App Router API routes, NextAuth credential sessions, Nodemailer OTP service, and story delivery.", color: GANTT_COLORS.orange },
-      { key: "ai", name: "AI Narrative & Socratic RAG", desc: "Semantic chunking, Nomic embeddings, vector similarity search, Jinja2 prompt templates, and local SLM generation.", color: GANTT_COLORS.purple },
-      { key: "gamelogic", name: "Game Logic & Behavioral Mechanics", desc: "Pedagogical domain XP formulas, Insight Points (IP), Struggle Delta, Shadow Meter state machine, and spaced retrieval.", color: GANTT_COLORS.coral },
-      { key: "planning", name: "Planning, Content & Viva Defense", desc: "Curriculum mapping from textbook, thesis documentation, 7 research papers literature defense, and presentation slides.", color: GANTT_COLORS.blue },
-      { key: "integration", name: "Integration, Testing & Deployment", desc: "End-to-end integration, WebGL 60 FPS performance audits, multi-browser QA testing, and production deployment.", color: GANTT_COLORS.pink }
-    ];
-
-    // -------------------------------------------------------------
-    // APPLICATION STATE (LOCAL STORAGE PERSISTENCE)
-    // -------------------------------------------------------------
-    const STORAGE_KEY = "tales_of_wisdom_dashboard_state_v2";
+    // =============================================================
+    // STATE MANAGEMENT (LOCAL STORAGE)
+    // =============================================================
+    const STORAGE_KEY = "tales_of_wisdom_5layer_dashboard_v1";
 
     function loadState() {
       try {
@@ -1291,10 +786,8 @@
         console.warn("Could not load state:", e);
       }
       return {
-        activePage: "page-progress", // 'page-progress' or 'page-gantt'
-        grouping: "layers",          // 'layers' or 'milestones'
-        checkedItems: {},            // itemId -> true
-        expandedCards: {},           // cardId -> true/false
+        checkedItems: {},   // itemId -> true
+        expandedCards: {},  // layerId -> true
         lastSaved: null
       };
     }
@@ -1336,440 +829,195 @@
     }
 
     function expandAll(expand) {
-      const allIds = [];
-      if (state.grouping === "layers") {
-        LAYERS_DEF.forEach(l => allIds.push("layer-" + l.key));
-      } else {
-        MILESTONES_DATA.forEach(m => allIds.push("m-" + m.id));
-      }
-      allIds.forEach(id => {
-        state.expandedCards[id] = expand;
-        const cardEl = document.getElementById("card-" + id);
+      SYSTEM_LAYERS.forEach(l => {
+        state.expandedCards[l.key] = expand;
+        const cardEl = document.getElementById("card-" + l.key);
         if (cardEl) cardEl.classList.toggle("expanded", expand);
       });
       saveState();
     }
 
     function resetChecklistPrompt() {
-      if (confirm("Reset all checklists back to 0% (Not Started)?")) {
+      if (confirm("Reset all 25 deliverables back to 0% (Not Started)?")) {
         state.checkedItems = {};
         saveState();
         renderApp();
       }
     }
 
-    // -------------------------------------------------------------
-    // PROGRESS CALCULATIONS (FAIR LOGICAL WEIGHTAGE)
-    // -------------------------------------------------------------
+    // =============================================================
+    // PROGRESS CALCULATIONS
+    // =============================================================
     function calculateProgress() {
-      const TOTAL_DAYS = 518;
       let totalChecked = 0;
-      let totalItems = 0;
-      let overallActual = 0;
-      let overallPlanned = 0;
+      let totalItems = 25;
+      let totalSystemEarned = 0;
 
-      const today = new Date();
+      const layerData = SYSTEM_LAYERS.map(l => {
+        let lChecked = 0;
+        let lEarned = 0;
 
-      // 1. Calculate milestones with exact task shares and project contributions
-      const milestoneResults = MILESTONES_DATA.map(m => {
-        const s = new Date(m.start);
-        const e = new Date(m.end);
-        const days = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
-        const mWeight = (days / TOTAL_DAYS) * 100; // Exact project weight (%)
-
-        let checkedCount = 0;
-        let actualMShareEarned = 0; // Sum of task shares (0 to 100%)
-
-        const enrichedItems = (m.items || []).map(it => {
+        const enrichedItems = l.items.map(it => {
           const isDone = !!state.checkedItems[it.id];
           if (isDone) {
-            checkedCount++;
-            actualMShareEarned += it.share;
+            lChecked++;
+            lEarned += it.weight;
           }
-          // Exact task project weight = mWeight * (it.share / 100)
-          const projWeight = (mWeight * it.share) / 100;
-
           return {
             ...it,
             isDone,
-            msWeight: it.share,       // % within milestone
-            projWeight: projWeight,   // % of total project
-            layerKey: m.layerKey,
-            layerName: m.layer,
-            msId: m.id,
-            msName: m.name
+            layerShare: (it.weight / l.weight) * 100 // exactly 20% of layer
           };
         });
 
-        totalChecked += checkedCount;
-        totalItems += enrichedItems.length;
+        totalChecked += lChecked;
+        totalSystemEarned += lEarned;
 
-        // Completion percentage of this milestone (0% to 100%)
-        const compPct = Math.min(100, actualMShareEarned);
-
-        // Project percentage earned from this milestone
-        const actualProjectEarned = (mWeight * compPct) / 100;
-        overallActual += actualProjectEarned;
-
-        // Planned target based on timeline
-        let frac = 0;
-        if (today < s) frac = 0;
-        else if (today >= e) frac = 1;
-        else frac = Math.max(0, Math.min(1, ((today - s) / (1000 * 60 * 60 * 24) + 1) / days));
-
-        overallPlanned += (mWeight * frac);
+        const compPct = (lEarned / l.weight) * 100;
 
         let status = "Not Started";
         if (compPct >= 100) status = "Completed";
         else if (compPct > 0) status = "In Progress";
 
         return {
-          ...m,
-          days,
-          weight: mWeight,
+          ...l,
           items: enrichedItems,
-          checkedCount,
+          checkedCount: lChecked,
           totalCount: enrichedItems.length,
+          earned: lEarned,
           compPct,
-          actualProjectEarned,
           status
         };
       });
 
-      // 2. Calculate layer roll-ups from the weighted milestones & tasks
-      const layerResults = LAYERS_DEF.map(l => {
-        const linkedMilestones = milestoneResults.filter(m => m.layerKey === l.key);
-        let lItems = [];
-        let lDays = 0;
-        let lWeight = 0;
-        let lActualEarned = 0;
-        let lChecked = 0;
-
-        linkedMilestones.forEach(m => {
-          lDays += m.days;
-          lWeight += m.weight;
-          lActualEarned += m.actualProjectEarned;
-          lChecked += m.checkedCount;
-          lItems.push(...m.items);
-        });
-
-        // Enrich items with their proportional share of this layer
-        const enrichedLayerItems = lItems.map(it => {
-          const layerShare = lWeight > 0 ? (it.projWeight / lWeight) * 100 : 0;
-          return {
-            ...it,
-            layerShare
-          };
-        });
-
-        // Layer completion percentage = (earned project % / layer project %) * 100
-        const compPct = lWeight > 0 ? Math.min(100, (lActualEarned / lWeight) * 100) : 0;
-
-        return {
-          ...l,
-          days: lDays,
-          weight: lWeight,
-          actualProjectEarned: lActualEarned,
-          compPct,
-          checkedCount: lChecked,
-          totalCount: enrichedLayerItems.length,
-          items: enrichedLayerItems,
-          milestones: linkedMilestones
-        };
-      });
-
-      const variance = overallActual - overallPlanned;
-      let health = "On track";
-      if (variance >= 2.0) health = "Ahead of schedule";
-      else if (variance < -2.0) health = "Behind schedule";
-
       return {
-        totalDays: TOTAL_DAYS,
+        totalSystemEarned,
         totalChecked,
         totalItems,
-        overallActual,
-        overallPlanned,
-        variance,
-        health,
-        milestones: milestoneResults,
-        layers: layerResults
+        layers: layerData
       };
     }
 
-    // -------------------------------------------------------------
-    // RENDERING
-    // -------------------------------------------------------------
+    // =============================================================
+    // UI RENDERING
+    // =============================================================
     function renderApp() {
       const data = calculateProgress();
 
-      // Top KPI Cards: 50% Mid-Term & 100% Final-Term Targets
-      const midpointProgress = Math.min(100, (data.overallActual / 50) * 100);
-      const midValEl = document.getElementById("kpi-midpoint-val");
-      if (midValEl) midValEl.innerHTML = `${data.overallActual.toFixed(1)}% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 50%</span>`;
-      
-      const midBar = document.getElementById("kpi-midpoint-bar");
-      if (midBar) {
-        midBar.style.width = `${midpointProgress}%`;
-        midBar.style.background = data.overallActual >= 50 ? "var(--green)" : "var(--amber)";
+      // Top KPI: Overall System
+      const overallValEl = document.getElementById("kpi-overall-val");
+      if (overallValEl) {
+        overallValEl.innerHTML = `${data.totalSystemEarned.toFixed(1)}% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span>`;
       }
-
-      const midSubEl = document.getElementById("kpi-midpoint-sub");
-      if (midSubEl) {
-        if (data.overallActual >= 50) {
-          midSubEl.innerHTML = `<span style="color:var(--green);font-weight:700;">✓ 50% Mid-term reached!</span>`;
+      const overallBar = document.getElementById("kpi-overall-bar");
+      if (overallBar) {
+        overallBar.style.width = `${Math.min(100, data.totalSystemEarned)}%`;
+      }
+      const overallSub = document.getElementById("kpi-overall-sub");
+      if (overallSub) {
+        if (data.totalSystemEarned >= 50) {
+          overallSub.innerHTML = `<span style="color:var(--green);font-weight:700;">✓ 50% Mid-Term Target achieved!</span>`;
         } else {
-          midSubEl.textContent = `${midpointProgress.toFixed(1)}% of mid-term milestone reached`;
+          const pctOfMidterm = ((data.totalSystemEarned / 50) * 100).toFixed(1);
+          overallSub.textContent = `${pctOfMidterm}% of 50% Mid-Term Target reached`;
         }
       }
 
-      // Final-Term Target (100%)
-      const finalValEl = document.getElementById("kpi-final-val");
-      if (finalValEl) finalValEl.innerHTML = `${data.overallActual.toFixed(1)}% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span>`;
-      const finalBar = document.getElementById("kpi-final-bar");
-      if (finalBar) finalBar.style.width = `${Math.min(100, data.overallActual)}%`;
-      const tCountEl = document.getElementById("kpi-tasks-count");
-      if (tCountEl) tCountEl.textContent = `${data.totalChecked} of ${data.totalItems} deliverables verified`;
+      // KPI: Deliverables
+      const checkedValEl = document.getElementById("kpi-checked-val");
+      if (checkedValEl) {
+        checkedValEl.innerHTML = `${data.totalChecked} <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ ${data.totalItems} Done</span>`;
+      }
+      const checkedSubEl = document.getElementById("kpi-checked-sub");
+      if (checkedSubEl) {
+        checkedSubEl.textContent = `${data.totalItems - data.totalChecked} technical deliverables pending`;
+      }
 
-      // Deliverables Status Count
-      const pendingCount = data.totalItems - data.totalChecked;
-      const vEl = document.getElementById("kpi-verified-count");
-      if (vEl) vEl.innerHTML = `${data.totalChecked} <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">Done</span>`;
-      const pEl = document.getElementById("kpi-pending-count");
-      if (pEl) pEl.textContent = `${pendingCount} items pending completion`;
-
+      // KPI: Deadline Countdown
       const deadline = new Date("2026-12-01");
       const rem = Math.round((deadline - new Date()) / (1000 * 60 * 60 * 24));
       const daysLeftEl = document.getElementById("kpi-days-left");
-      if (daysLeftEl) daysLeftEl.textContent = rem > 0 ? `${rem} days` : "Deadline Reached";
-
-      // Render Cards on Page 1 (Collapsible, only headings show by default)
-      renderPage1Cards(data);
-
-      // Render Gantt on Page 2
-      renderGanttChart(data);
-
-      // Render Section 1 below Gantt
-      renderMilestonesTable(data);
-
-      // Render Section 2 below Gantt (Justification & Proof)
-      renderJustificationTable(data);
-      renderLayerRollupTable(data);
-    }
-
-    function renderPage1Cards(data) {
-      const mount = document.getElementById("cards-mount");
-      if (!mount) return;
-      let html = "";
-
-      if (state.grouping === "layers") {
-        // Group by Layers (Collapsible)
-        data.layers.forEach(l => {
-          const cardId = "layer-" + l.key;
-          const isExpanded = !!state.expandedCards[cardId];
-
-          html += `
-            <div class="section-card ${isExpanded ? 'expanded' : ''}" id="card-${cardId}">
-              <!-- Heading row (Always showing) -->
-              <div class="card-head" onclick="toggleCardCollapse('${cardId}')">
-                <div class="card-title-group">
-                  <div class="chevron-indicator">▶</div>
-                  <span class="tag-badge" style="background:${l.color};">LAYER</span>
-                  <span class="card-title">${l.name}</span>
-                </div>
-                <div class="card-head-right">
-                  <div class="mini-bar-wrap">
-                    <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
-                  </div>
-                  <span class="percentage-callout" style="color:${l.color};">${l.compPct.toFixed(1)}% Done</span>
-                </div>
-              </div>
-
-              <!-- Collapsible Body (Hidden by default, shown when expanded) -->
-              <div class="card-collapsible-body">
-                <div class="card-desc">${l.desc}</div>
-                <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
-                  Layer Weight: <strong>${l.weight.toFixed(2)}% of Project</strong> (${l.days} days) • Earned: <strong style="color:var(--green);">${l.actualProjectEarned.toFixed(2)}%</strong>
-                </div>
-
-                <div class="bar-track">
-                  <div class="bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
-                </div>
-
-                <div class="checklist-title">
-                  <span>DELIVERABLE CHECKLISTS (${l.checkedCount} OF ${l.totalCount} COMPLETED · ${l.actualProjectEarned.toFixed(2)}% OF ${l.weight.toFixed(2)}% FYP EARNED)</span>
-                  <span style="font-size:10px;color:var(--text-subtle);">FAIR LOGICAL WEIGHTAGE</span>
-                </div>
-
-                <div class="checklist">
-                  ${l.items.map(it => {
-                    const isDone = !!it.isDone;
-                    return `
-                      <div class="check-item ${isDone ? 'done' : ''}" onclick="toggleCheck('${it.id}', event)">
-                        <div class="custom-checkbox">${isDone ? '✓' : ''}</div>
-                        <div class="check-text-group">
-                          <div class="check-text-title">${it.text}</div>
-                          <div class="check-meta-row">
-                            <span class="metric-pill layer-share">${it.layerShare.toFixed(1)}% of Layer</span>
-                            <span class="metric-pill ms-share">${it.msWeight}% of M${it.msId}</span>
-                            <span class="metric-pill proj-share">${it.projWeight.toFixed(2)}% of FYP</span>
-                          </div>
-                        </div>
-                        <div class="check-right-col">
-                          <span class="weight-badge ${isDone ? 'done' : 'pending'}">
-                            ${isDone ? `✓ +${it.projWeight.toFixed(2)}% Earned` : `+${it.projWeight.toFixed(2)}% FYP`}
-                          </span>
-                          <span class="check-chip">${isDone ? 'Completed' : 'Pending'}</span>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            </div>
-          `;
-        });
-      } else {
-        // Group by Milestones (Collapsible)
-        data.milestones.forEach(m => {
-          const cardId = "m-" + m.id;
-          const isExpanded = !!state.expandedCards[cardId];
-
-          html += `
-            <div class="section-card ${isExpanded ? 'expanded' : ''}" id="card-${cardId}">
-              <!-- Heading row (Always showing) -->
-              <div class="card-head" onclick="toggleCardCollapse('${cardId}')">
-                <div class="card-title-group">
-                  <div class="chevron-indicator">▶</div>
-                  <span class="tag-badge" style="background:${m.color};">M${m.id}</span>
-                  <span class="card-title">${m.name}</span>
-                  <span class="layer-tag">${m.layer}</span>
-                </div>
-                <div class="card-head-right">
-                  <span style="font-size:11px;color:var(--text-muted);">${m.days}d</span>
-                  <div class="mini-bar-wrap">
-                    <div class="mini-bar-fill" style="width:${m.compPct}%;background:${m.color};"></div>
-                  </div>
-                  <span class="percentage-callout" style="color:${m.color};">${m.compPct.toFixed(1)}% Done</span>
-                </div>
-              </div>
-
-              <!-- Collapsible Body (Hidden by default, shown when expanded) -->
-              <div class="card-collapsible-body">
-                <div class="card-desc">Scheduled: ${m.start} to ${m.end} (${m.days} days) • Milestone Weight: <strong>${m.weight.toFixed(2)}% of Project</strong> • Earned: <strong style="color:var(--green);">${m.actualProjectEarned.toFixed(2)}%</strong></div>
-
-                <div class="bar-track">
-                  <div class="bar-fill" style="width:${m.compPct}%;background:${m.color};"></div>
-                </div>
-
-                <div class="checklist-title">
-                  <span>DELIVERABLE CHECKLISTS (${m.checkedCount} OF ${m.totalCount} COMPLETED · ${m.actualProjectEarned.toFixed(2)}% OF ${m.weight.toFixed(2)}% FYP EARNED)</span>
-                  <span style="font-size:10px;color:var(--text-subtle);">FAIR LOGICAL WEIGHTAGE</span>
-                </div>
-
-                <div class="checklist">
-                  ${m.items.map(it => {
-                    const isDone = !!it.isDone;
-                    return `
-                      <div class="check-item ${isDone ? 'done' : ''}" onclick="toggleCheck('${it.id}', event)">
-                        <div class="custom-checkbox">${isDone ? '✓' : ''}</div>
-                        <div class="check-text-group">
-                          <div class="check-text-title">${it.text}</div>
-                          <div class="check-meta-row">
-                            <span class="metric-pill ms-share">${it.msWeight}% of M${m.id}</span>
-                            <span class="metric-pill proj-share">${it.projWeight.toFixed(2)}% of FYP</span>
-                          </div>
-                        </div>
-                        <div class="check-right-col">
-                          <span class="weight-badge ${isDone ? 'done' : 'pending'}">
-                            ${isDone ? `✓ +${it.projWeight.toFixed(2)}% Earned` : `+${it.projWeight.toFixed(2)}% FYP`}
-                          </span>
-                          <span class="check-chip">${isDone ? 'Completed' : 'Pending'}</span>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            </div>
-          `;
-        });
+      if (daysLeftEl) {
+        daysLeftEl.textContent = rem > 0 ? `${rem} days` : "Target Date";
       }
+
+      // Render the 5 Layer Cards
+      const mount = document.getElementById("layers-mount");
+      if (!mount) return;
+
+      let html = "";
+      data.layers.forEach(l => {
+        const isExpanded = !!state.expandedCards[l.key];
+
+        html += `
+          <div class="layer-card ${isExpanded ? 'expanded' : ''}" id="card-${l.key}">
+            <!-- Header bar (Always visible) -->
+            <div class="card-head" onclick="toggleCardCollapse('${l.key}')">
+              <div class="card-title-group">
+                <div class="chevron-indicator">▶</div>
+                <span class="layer-badge" style="background:${l.color};">${l.weight}% OF SYSTEM</span>
+                <span class="card-title">${l.name}</span>
+              </div>
+              <div class="card-head-right">
+                <div class="mini-bar-wrap">
+                  <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
+                </div>
+                <span class="percentage-callout" style="color:${l.color};">${l.compPct.toFixed(1)}% Done</span>
+              </div>
+            </div>
+
+            <!-- Expandable Body -->
+            <div class="card-body">
+              <div class="card-desc">${l.desc}</div>
+              <div class="layer-metrics-banner">
+                <span>Architecture Weight: <strong>${l.weight}% of Total System</strong></span>
+                <span>•</span>
+                <span>Earned Contribution: <strong style="color:var(--green);">${l.earned.toFixed(1)}% / ${l.weight}%</strong></span>
+              </div>
+
+              <div class="layer-track">
+                <div class="layer-track-fill" style="width:${l.compPct}%;background:${l.color};"></div>
+              </div>
+
+              <div class="checklist-title">
+                <span>Core Engineering Deliverables (${l.checkedCount} of ${l.totalCount} completed)</span>
+                <span style="font-size:10px;color:var(--text-subtle);">CLICK ITEM TO TOGGLE</span>
+              </div>
+
+              <div class="checklist">
+                ${l.items.map(it => {
+                  return `
+                    <div class="check-item ${it.isDone ? 'done' : ''}" onclick="toggleCheck('${it.id}', event)">
+                      <div class="custom-checkbox">${it.isDone ? '✓' : ''}</div>
+                      <div class="check-text">${it.text}</div>
+                      <span class="weight-chip ${it.isDone ? 'done' : 'pending'}">
+                        ${it.isDone ? `✓ +${it.weight.toFixed(1)}% Earned` : `+${it.weight.toFixed(1)}% System`}
+                      </span>
+                      <span class="status-chip">${it.isDone ? 'Completed' : 'Pending'}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      });
 
       mount.innerHTML = html;
+
+      // Render Summary Table
+      renderSummaryTable(data.layers);
     }
 
-    function renderGanttChart(data) {
-      const container = document.getElementById("gantt-mount");
-      if (!container) return;
-
-      const START = new Date("2026-08-01");
-      const END = new Date("2027-05-31");
-      const totalSpan = (END - START) / (1000 * 60 * 60 * 24);
-
-      function pct(dStr) {
-        const d = new Date(dStr);
-        return Math.max(0, Math.min(100, ((d - START) / (1000 * 60 * 60 * 24) / totalSpan) * 100));
-      }
-
-      const months = ["2026-08-01", "2026-09-01", "2026-10-01", "2026-11-01", "2026-12-01", "2027-01-01", "2027-02-01", "2027-03-01", "2027-04-01", "2027-05-01"];
-      const today = new Date();
-      const todayPct = pct(today.toISOString().slice(0, 10));
-
-      let html = `
-        <div style="position:relative;padding-left:250px;min-width:880px;">
-          <!-- Months Timeline Header -->
-          <div class="gantt-header">
-            ${months.map(m => {
-              const dt = new Date(m);
-              const name = dt.toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
-              const left = pct(m);
-              return `<div class="gantt-month" style="left:${left}%;">${name}</div>`;
-            }).join("")}
-          </div>
-
-          <!-- Vertical today marker line -->
-          <div class="gantt-today-line" style="left:${todayPct}%;">
-            <div class="gantt-today-badge">Today (${today.toLocaleDateString("en-GB", { day: 'numeric', month: 'short' })})</div>
-          </div>
-
-          <!-- Gantt Rows -->
-          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
-            ${data.milestones.map(m => {
-              const left = pct(m.start);
-              const right = pct(m.end);
-              const width = Math.max(1.5, right - left);
-
-              return `
-                <div class="gantt-row">
-                  <div class="gantt-row-label">
-                    <span class="tag-badge" style="background:${m.color};font-size:10px;padding:2px 6px;">M${m.id}</span>
-                    <span style="font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${m.name}">${m.name}</span>
-                  </div>
-                  <div class="gantt-track">
-                    <div class="gantt-bar" style="left:${left}%;width:${width}%;background:${m.color};">
-                      <div class="gantt-bar-progress" style="width:${m.compPct}%;"></div>
-                      <span class="gantt-bar-text">${m.days}d • ${m.weight.toFixed(1)}%</span>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `;
-
-      container.innerHTML = html;
-    }
-
-    function renderMilestonesTable(data) {
-      const tbody = document.getElementById("milestones-table-body");
+    function renderSummaryTable(layers) {
+      const tbody = document.getElementById("summary-table-body");
       if (!tbody) return;
 
-      tbody.innerHTML = data.milestones.map(m => {
+      tbody.innerHTML = layers.map(l => {
         let statusBadge = "";
-        if (m.status === "Completed") {
+        if (l.status === "Completed") {
           statusBadge = `<span class="badge" style="background:#D8EFE0;color:var(--green);font-size:11px;">Completed</span>`;
-        } else if (m.status === "In Progress") {
+        } else if (l.status === "In Progress") {
           statusBadge = `<span class="badge" style="background:#FEF4DE;color:var(--amber);font-size:11px;">In Progress</span>`;
         } else {
           statusBadge = `<span class="badge" style="background:#ECE7DD;color:var(--text-muted);font-size:11px;">Not Started</span>`;
@@ -1777,20 +1025,20 @@
 
         return `
           <tr>
-            <td style="font-weight:700;color:var(--navy);">M${m.id}</td>
-            <td style="font-weight:600;color:var(--text);">${m.name}</td>
-            <td><span class="layer-tag">${m.layer}</span></td>
-            <td>${m.days} days</td>
-            <td style="font-weight:700;color:var(--navy);">${m.weight.toFixed(2)}%</td>
+            <td style="font-weight:700;color:var(--navy);">${l.id}</td>
+            <td style="font-weight:700;color:${l.color};">${l.name}</td>
+            <td style="font-size:12px;color:var(--text-muted);">${l.role}</td>
+            <td style="font-weight:600;">${l.checkedCount} / ${l.totalCount}</td>
+            <td style="font-weight:800;color:var(--navy);">${l.weight}%</td>
             <td>
               <div style="display:flex;align-items:center;gap:8px;">
                 <div class="mini-bar-wrap" style="flex:1;">
-                  <div class="mini-bar-fill" style="width:${m.compPct}%;background:${m.color};"></div>
+                  <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
                 </div>
-                <span style="font-weight:700;font-size:12px;color:var(--navy);min-width:45px;">${m.compPct.toFixed(1)}%</span>
+                <span style="font-weight:800;font-size:12px;color:var(--navy);min-width:45px;">${l.compPct.toFixed(1)}%</span>
               </div>
-              <div style="font-size:10.5px;color:var(--text-subtle);margin-top:2px;">
-                Earned ${m.actualProjectEarned.toFixed(2)}% / ${m.weight.toFixed(2)}% of FYP
+              <div style="font-size:11px;color:var(--text-subtle);margin-top:2px;">
+                Earned ${l.earned.toFixed(1)}% / ${l.weight}% of System
               </div>
             </td>
             <td>${statusBadge}</td>
@@ -1799,93 +1047,8 @@
       }).join("");
     }
 
-    function renderJustificationTable(data) {
-      const tbody = document.getElementById("justification-table-body");
-      if (!tbody) return;
-
-      tbody.innerHTML = data.milestones.map(m => {
-        return `
-          <tr>
-            <td style="font-weight:700;color:var(--navy);">M${m.id}</td>
-            <td style="font-weight:600;color:var(--text);">${m.name}</td>
-            <td>${m.days}</td>
-            <td style="font-weight:700;color:var(--navy);">${m.weight.toFixed(2)}%</td>
-            <td style="font-size:12px;color:var(--text-muted);line-height:1.45;">${m.justification}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderLayerRollupTable(data) {
-      const tbody = document.getElementById("layer-rollup-table-body");
-      if (!tbody) return;
-
-      tbody.innerHTML = data.layers.map(l => {
-        return `
-          <tr>
-            <td style="font-weight:600;color:var(--navy);">
-              <span class="tag-badge" style="background:${l.color};font-size:10px;padding:2px 6px;margin-right:6px;">LAYER</span>
-              ${l.name}
-            </td>
-            <td>${l.days} days</td>
-            <td style="font-weight:700;color:var(--navy);">${l.weight.toFixed(2)}%</td>
-            <td>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="mini-bar-wrap" style="flex:1;">
-                  <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
-                </div>
-                <span style="font-weight:700;font-size:12px;color:var(--navy);min-width:45px;">${l.compPct.toFixed(1)}%</span>
-              </div>
-              <div style="font-size:10.5px;color:var(--text-subtle);margin-top:2px;">
-                Earned ${l.actualProjectEarned.toFixed(2)}% / ${l.weight.toFixed(2)}%
-              </div>
-            </td>
-            <td style="font-size:12px;color:var(--text-muted);line-height:1.4;">${l.desc}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // -------------------------------------------------------------
-    // NAVIGATION & VIEW SWITCHING
-    // -------------------------------------------------------------
-    function switchPage(pageId) {
-      state.activePage = pageId;
-      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-
-      const pageEl = document.getElementById(pageId);
-      if (pageEl) pageEl.classList.add("active");
-
-      const btn1 = document.getElementById("tab-btn-1");
-      const btn2 = document.getElementById("tab-btn-2");
-      if (pageId === "page-progress" && btn1) btn1.classList.add("active");
-      if (pageId === "page-gantt" && btn2) btn2.classList.add("active");
-
-      saveState();
-    }
-
-    function setGrouping(grouping) {
-      state.grouping = grouping;
-      const btnL = document.getElementById("btn-toggle-layers");
-      const btnM = document.getElementById("btn-toggle-milestones");
-      if (btnL) btnL.classList.toggle("active", grouping === "layers");
-      if (btnM) btnM.classList.toggle("active", grouping === "milestones");
-
-      saveState();
-      renderApp();
-    }
-
     function initApp() {
-      // Restore page
-      switchPage(state.activePage || "page-progress");
-
-      // Restore grouping
-      setGrouping(state.grouping || "layers");
-
-      // Initial render
       renderApp();
-      
       const el = document.getElementById("save-pill");
       if (el && state.lastSaved) {
         const d = new Date(state.lastSaved);
