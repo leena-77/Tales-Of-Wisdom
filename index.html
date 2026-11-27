@@ -636,16 +636,7 @@
     <!-- Container where the 5 Collapsible Layer Cards are Rendered -->
     <div id="layers-mount"></div>
 
-    <!-- Critical Database & Vector Optimization Warning -->
-    <div class="db-alert">
-      <span style="font-size:16px;">⚠️</span>
-      <div>
-        <strong>Database & Vector Search Notice (Neon pgvector):</strong>
-        Table <code>book</code> has been created and the pgvector extension is enabled (<code>0004_enable_pgvector.sql</code>).
-        When textbook chunk embeddings (768 dimensions from <code>nomic-embed-text</code>) scale up, vector similarity queries will perform sequential scans unless an HNSW index is deployed:
-        <code style="display:inline-block;background:#FFF;padding:2px 6px;border-radius:4px;margin-left:4px;">CREATE INDEX IF NOT EXISTS book_embedding_hnsw_idx ON book USING hnsw (embedding vector_cosine_ops);</code>
-      </div>
-    </div>
+
 
     <!-- Summary Architecture Table -->
     <div class="summary-box">
