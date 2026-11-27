@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tales of Wisdom — 5-Layer Engineering Architecture Dashboard</title>
+  <title>Tales of Wisdom — Verified Engineering Audit Dashboard (42.0% Baseline)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,12 +19,12 @@
       --text-muted: #5C6470;
       --text-subtle: #8A92A0;
 
-      /* Layer Semantic Colors */
-      --c-frontend: #1E6091;  /* Deep Blue */
-      --c-ai: #6A4C93;        /* Royal Purple */
-      --c-game: #D94E34;      /* Crimson / Coral */
-      --c-backend: #C97A1E;   /* Warm Amber / Bronze */
-      --c-db: #1A754C;        /* Emerald / Forest */
+      /* 5 Layer Semantic Identity Colors */
+      --c-curriculum: #2A6F97;  /* Deep Ocean Blue */
+      --c-rag: #7209B7;         /* Imperial Purple */
+      --c-game: #D94E34;        /* Crimson Vermilion */
+      --c-backend: #C97A1E;     /* Antique Bronze */
+      --c-frontend: #107E3E;    /* Emerald Jade */
 
       --navy: #0E1726;
       --green: #107E3E;
@@ -32,7 +32,7 @@
       --radius: 12px;
       --radius-sm: 8px;
       --shadow-sm: 0 1px 3px rgba(30, 35, 42, 0.04), 0 1px 2px rgba(30, 35, 42, 0.02);
-      --shadow-md: 0 4px 12px rgba(30, 35, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(30, 35, 42, 0.06);
     }
 
     * {
@@ -205,7 +205,7 @@
     }
 
     .kpi-val {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.8px;
       margin: 4px 0;
@@ -217,7 +217,7 @@
       color: var(--text-muted);
     }
 
-    /* Controls bar */
+    /* Section Controls */
     .controls-row {
       display: flex;
       justify-content: space-between;
@@ -314,7 +314,7 @@
     }
 
     .mini-bar-wrap {
-      width: 100px;
+      width: 110px;
       height: 7px;
       background: #ECE7DC;
       border-radius: 4px;
@@ -331,12 +331,12 @@
     .percentage-callout {
       font-size: 14px;
       font-weight: 800;
-      min-width: 75px;
+      min-width: 80px;
       text-align: right;
       letter-spacing: -0.3px;
     }
 
-    /* Collapsible Body */
+    /* Expandable Body */
     .card-body {
       display: none;
       padding: 0 20px 20px;
@@ -452,8 +452,7 @@
     }
 
     .check-item.done .check-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--navy);
     }
 
     .weight-chip {
@@ -536,6 +535,20 @@
       background: #FAF7F0;
     }
 
+    /* Critical Database Notice Alert */
+    .db-alert {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #92400E;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     /* Responsive adjustments */
     @media (max-width: 900px) {
       .kpi-grid {
@@ -577,7 +590,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span style="font-size:12px;color:var(--text-muted);" id="save-pill">✓ Saved locally</span>
-        <button class="btn btn-outline" onclick="resetChecklistPrompt()">↺ Reset Checklists</button>
+        <button class="btn btn-outline" onclick="resetToAuditedBaseline()">↺ Reset to Audited Baseline (42%)</button>
       </div>
     </div>
   </header>
@@ -587,21 +600,19 @@
     <!-- Architecture System Flow Banner -->
     <div class="arch-flow-box">
       <div class="arch-flow-title">
-        <span>🏛️ 5-Layer System Architecture Flow (Directly from Project Blueprint)</span>
-        <span style="font-size:11px;color:var(--navy);font-weight:700;">TOTAL SYSTEM = 100%</span>
+        <span>🏛️ Verified 5-Layer System Architecture Flow (Direct Codebase Audit)</span>
+        <span style="font-size:11px;color:var(--navy);font-weight:700;">CURRENT AUDITED COMPLETION: 42.0%</span>
       </div>
       <div class="flow-chain">
-        <div class="flow-node" style="border-left: 3px solid #1E232A;">👤 Player</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-curriculum);">📚 1. Curriculum & Pedagogy (15%)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-frontend);">🎨 1. Frontend & 3D (30%)</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-rag);">🤖 2. AI Narrative RAG (20%)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-backend);">⚙️ 2. Backend Core (15%)</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-game);">🎮 3. Game Logic Engine (15%)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-game);">🎮 3. Game Engine (20%)</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-backend);">⚙️ 4. Backend & DB (25%)</div>
         <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-ai);">🤖 4. FastAPI AI & Ollama (25%)</div>
-        <div class="flow-arrow">➔</div>
-        <div class="flow-node" style="border-left: 3px solid var(--c-db);">🗄️ 5. PostgreSQL + pgvector (10%)</div>
+        <div class="flow-node" style="border-left: 3px solid var(--c-frontend);">🎨 5. Frontend & 3D WebGL (25%)</div>
       </div>
     </div>
 
@@ -610,33 +621,33 @@
       <!-- 1. Total System Completion -->
       <div class="kpi-card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="kpi-lbl">Overall System Completion</div>
-          <span style="font-size:10px;font-weight:700;background:#EBF3FD;color:var(--c-frontend);padding:1px 6px;border-radius:4px;">100% Target</span>
+          <div class="kpi-lbl">Overall Project Progress</div>
+          <span style="font-size:10px;font-weight:700;background:#EBF3FD;color:var(--c-curriculum);padding:1px 6px;border-radius:4px;">Audited Baseline</span>
         </div>
-        <div class="kpi-val" style="color:var(--c-frontend);" id="kpi-overall-val">0.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span></div>
+        <div class="kpi-val" style="color:var(--c-curriculum);" id="kpi-overall-val">42.0% <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 100%</span></div>
         <div style="width:100%;height:8px;background:#ECE7DC;border-radius:4px;overflow:hidden;margin:6px 0;position:relative;">
-          <div id="kpi-overall-bar" style="height:100%;width:0%;background:var(--c-frontend);border-radius:4px;transition:width 0.35s ease;"></div>
+          <div id="kpi-overall-bar" style="height:100%;width:42%;background:var(--c-curriculum);border-radius:4px;transition:width 0.35s ease;"></div>
         </div>
-        <div class="kpi-sub" id="kpi-overall-sub">0.0% of 50% Mid-Term Target reached</div>
+        <div class="kpi-sub" id="kpi-overall-sub">84.0% of 50% Mid-Term Target reached</div>
       </div>
 
       <!-- 2. Deliverables Progress -->
       <div class="kpi-card">
-        <div class="kpi-lbl">Deliverables Completed</div>
-        <div class="kpi-val" style="color:var(--navy);" id="kpi-checked-val">0 <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 25 Done</span></div>
-        <div class="kpi-sub" id="kpi-checked-sub">25 technical deliverables pending</div>
+        <div class="kpi-lbl">Audited Deliverables</div>
+        <div class="kpi-val" style="color:var(--navy);" id="kpi-checked-val">17 <span style="font-size:14px;font-weight:600;color:var(--text-subtle);">/ 26 Done</span></div>
+        <div class="kpi-sub" id="kpi-checked-sub">9 verified deliverables remaining</div>
       </div>
 
       <!-- 3. Architecture Status -->
       <div class="kpi-card">
         <div class="kpi-lbl">Architecture Layers</div>
-        <div class="kpi-val" style="color:var(--c-ai);">5 / 5</div>
-        <div class="kpi-sub">All core modules linked & tracked</div>
+        <div class="kpi-val" style="color:var(--c-rag);">5 / 5</div>
+        <div class="kpi-sub">All 5 layers actively verified in code</div>
       </div>
 
       <!-- 4. Mid-Term Target Deadline -->
       <div class="kpi-card">
-        <div class="kpi-lbl">Mid-Term Viva Target</div>
+        <div class="kpi-lbl">Mid-Term Viva Milestone</div>
         <div class="kpi-val" style="color:var(--c-game);" id="kpi-days-left">--</div>
         <div class="kpi-sub">Target • 1 December 2026</div>
       </div>
@@ -645,7 +656,7 @@
     <!-- Section Controls -->
     <div class="controls-row">
       <div class="section-heading">
-        <span>⚡ 5 Core Architecture Layers & Engineering Deliverables</span>
+        <span>⚡ 5 Verified Architecture Layers & Deliverable Checklists</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <button class="btn btn-outline" onclick="expandAll(true)">Expand All</button>
@@ -656,14 +667,25 @@
     <!-- Container where the 5 Collapsible Layer Cards are Rendered -->
     <div id="layers-mount"></div>
 
+    <!-- Critical Database & Vector Optimization Warning -->
+    <div class="db-alert">
+      <span style="font-size:16px;">⚠️</span>
+      <div>
+        <strong>Database & Vector Search Notice (Neon pgvector):</strong>
+        Table <code>book</code> has been created and the pgvector extension is enabled (<code>0004_enable_pgvector.sql</code>).
+        When textbook chunk embeddings (768 dimensions from <code>nomic-embed-text</code>) scale up, vector similarity queries will perform sequential scans unless an HNSW index is deployed:
+        <code style="display:inline-block;background:#FFF;padding:2px 6px;border-radius:4px;margin-left:4px;">CREATE INDEX IF NOT EXISTS book_embedding_hnsw_idx ON book USING hnsw (embedding vector_cosine_ops);</code>
+      </div>
+    </div>
+
     <!-- Summary Architecture Table -->
     <div class="summary-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">📊 Layer Weightage & Completion Ledger</h3>
-        <span style="font-size:12px;font-weight:700;color:var(--c-frontend);">100% MATHEMATICAL CLASSIFICATION</span>
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">📊 Layer Weightage & Progress Ledger</h3>
+        <span style="font-size:12px;font-weight:700;color:var(--c-curriculum);">AUDITED PROGRESS = 42.0%</span>
       </div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
-        Every layer corresponds to a primary system module from our architecture blueprint with strictly defined engineering weights.
+        Mathematical contribution = (Layer Done %) × (Layer Weight %) $ightarrow$ 7.5% + 9.0% + 6.0% + 13.5% + 6.0% = <strong>42.0% Overall</strong>.
       </div>
 
       <div class="table-container">
@@ -672,10 +694,11 @@
             <tr>
               <th style="width:40px;">#</th>
               <th>Architecture Layer</th>
-              <th>System Role in Blueprint</th>
-              <th style="width:110px;">Tasks</th>
-              <th style="width:90px;">Weight %</th>
-              <th style="width:220px;">Actual Progress</th>
+              <th>Technical Scope in Codebase</th>
+              <th style="width:110px;">Tasks Done</th>
+              <th style="width:90px;">Layer Weight</th>
+              <th style="width:110px;">Layer Done %</th>
+              <th style="width:220px;">Contribution to FYP</th>
               <th style="width:110px;">Status</th>
             </tr>
           </thead>
@@ -688,95 +711,111 @@
 
   <script>
     // =============================================================
-    // THE 5 CORE ARCHITECTURAL LAYERS (100% SYSTEM MODEL)
+    // AUDITED 5 CORE ARCHITECTURAL LAYERS (42.0% VERIFIED BASELINE)
     // =============================================================
     const SYSTEM_LAYERS = [
       {
         id: 1,
-        key: "frontend",
-        name: "Frontend & 3D Interactive Layer",
-        role: "Player UI, Beat Trio (Learn-Apply-Test), 3D VRoid/Mixamo Avatars & HUD",
-        color: "#1E6091",
-        weight: 30, // 30% of system
-        desc: "Student-facing presentation tier: 18-screen Next.js interface, interactive Beat Trio learning cycle, WebGL 3D character pipeline with Mixamo animations, and in-game HUD telemetry.",
+        key: "curriculum",
+        name: "1. Curriculum & Pedagogy Layer",
+        role: "Textbook extraction, Bloom's Taxonomy, Beat Trio loop & Diagnostic onboarding",
+        color: "#2A6F97",
+        weight: 15.0, // 15% of system
+        desc: "Pedagogical foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, Beat Trio mapping (Learn -> Apply -> Test), and the 5-question psychometric onboarding diagnostic.",
         items: [
-          { id: "fe-1", text: "Build Screen 4 Onboarding 5-question learning style diagnostic", weight: 6.0 },
-          { id: "fe-2", text: "Build Learn Screen with interleaved 60-70% factual density layout", weight: 6.0 },
-          { id: "fe-3", text: "Build Apply Screen with conversational Socratic inquiry interface", weight: 6.0 },
-          { id: "fe-4", text: "Build Test phase 3D puzzle overlay with interactive code editor", weight: 6.0 },
-          { id: "fe-5", text: "Integrate 3D VRoid avatars with Mixamo animations & in-game HUD telemetry bar", weight: 6.0 }
+          { id: "curr-1", text: "Extract & split real textbook chapters into structured Markdown (Parts 1 to 4, 11,000+ lines)", weight: 2.5, defaultDone: true },
+          { id: "curr-2", text: "Map Bloom's Taxonomy & Beat Trio learning pedagogy (Learn -> Apply -> Test)", weight: 2.5, defaultDone: true },
+          { id: "curr-3", text: "Formulate 5-question Diagnostic Onboarding battery (Huang 2023 / Chi Effect)", weight: 2.5, defaultDone: true },
+          { id: "curr-4", text: "Author complete narrative scripts for remaining 4 CS domains (Networks, OOP, OS, Architecture)", weight: 4.0, defaultDone: false },
+          { id: "curr-5", text: "Formalize Socratic dialogue decision trees for dynamic hints", weight: 3.5, defaultDone: false }
         ]
       },
       {
         id: 2,
-        key: "ai",
-        name: "AI Narrative & RAG Service Layer",
-        role: "FastAPI AI Service, Ollama Cloud SLM Inference & Semantic Retrieval",
-        color: "#6A4C93",
-        weight: 25, // 25% of system
-        desc: "Intelligent pedagogical tier: FastAPI Python microservice, Ollama Cloud SLM connector, AST-aware PDF semantic concept chunking, Nomic vector embeddings, and Socratic Jinja2 prompt templates.",
+        key: "rag",
+        name: "2. AI Narrative RAG Layer",
+        role: "PostgreSQL pgvector (book.js), Nomic embeddings & Socratic Server Action",
+        color: "#7209B7",
+        weight: 20.0, // 20% of system
+        desc: "Ground-truth RAG retrieval engine: 768-dimension pgvector book table, Python nomic-embed-text embedding pipeline, and Next.js Server Action with cosine similarity search & Gemini 3.8 prompt injection.",
         items: [
-          { id: "ai-1", text: "Build FastAPI Python microservice with asynchronous request endpoints", weight: 5.0 },
-          { id: "ai-2", text: "Implement PDF text extraction & semantic heading-based chunker (200-500 words)", weight: 5.0 },
-          { id: "ai-3", text: "Generate high-dimensional vector embeddings via Nomic Embedding API", weight: 5.0 },
-          { id: "ai-4", text: "Establish Ollama Cloud / local SLM inference connector", weight: 5.0 },
-          { id: "ai-5", text: "Design Jinja2 pedagogical prompt templates & Socratic hint generators", weight: 5.0 }
+          { id: "rag-1", text: "PostgreSQL pgvector schema table (book.js) with 768-dimension vector support", weight: 3.0, defaultDone: true },
+          { id: "rag-2", text: "Python embedding pipeline using Ollama nomic-embed-text", weight: 3.0, defaultDone: true },
+          { id: "rag-3", text: "Next.js Server Action (socratic_rag.js) with cosine similarity search & Gemini 3.8 prompt injection", weight: 3.0, defaultDone: true },
+          { id: "rag-4", text: "End-to-end WebSocket / streaming integration from Socratic engine directly into 3D Room HUD", weight: 6.0, defaultDone: false },
+          { id: "rag-5", text: "Real-time hallucination guardrail & citation verification pipeline", weight: 5.0, defaultDone: false }
         ]
       },
       {
         id: 3,
         key: "game",
-        name: "Game & Progression Engine Layer",
-        role: "Game Engine, Shadow Antagonist State Machine & Telemetry Progression",
+        name: "3. Game Logic Engine",
+        role: "Struggle Score (S), Shadow threshold (M), Dynamic XP, IP & Persona engine",
         color: "#D94E34",
-        weight: 20, // 20% of system
-        desc: "Behavioral learning mechanics: 3D walkable room collision boundaries, dynamic Shadow antagonist state machine with 40 residual clamp, mathematical Struggle Score delta, and Domain XP/IP formulas.",
+        weight: 15.0, // 15% of system
+        desc: "Mathematical behavioral engine: Struggle Delta calculation, Shadow Meter (0-100 clamp at 40), dynamic Domain XP/IP reward logic, and persona classification engine with anxiety clamping.",
         items: [
-          { id: "ge-1", text: "Implement mathematical Domain XP formula with Difficulty & First-Try multipliers", weight: 4.0 },
-          { id: "ge-2", text: "Implement Insight Points (IP) calculator for exploratory participation", weight: 4.0 },
-          { id: "ge-3", text: "Implement Struggle Delta formula with partial correctness tracking", weight: 4.0 },
-          { id: "ge-4", text: "Build Shadow Meter state machine (0-100 threshold with 40 residual clamp)", weight: 4.0 },
-          { id: "ge-5", text: "Implement dynamic Three.js Zeigarnik visual opacity shader for Shadow", weight: 4.0 }
+          { id: "game-1", text: "Mathematical formulation of Struggle Score (S) & Shadow Meter threshold (M)", weight: 2.0, defaultDone: true },
+          { id: "game-2", text: "Dynamic XP & Insight Points mathematical reward formulas", weight: 2.0, defaultDone: true },
+          { id: "game-3", text: "Diagnostic Persona Engine (persona.js) calculating 5 archetypes & Anxiety Clamp", weight: 2.0, defaultDone: true },
+          { id: "game-4", text: "Wire real-time 3D room player events to trigger challenge_attempts mutations", weight: 5.0, defaultDone: false },
+          { id: "game-5", text: "Dynamic visual opacity mapping (Zeigarnik Effect) linked to live Struggle Score", weight: 4.0, defaultDone: false }
         ]
       },
       {
         id: 4,
         key: "backend",
-        name: "Backend Core Services Layer",
-        role: "Next.js Core APIs, Authentication, Curriculum Tree & Profile Modules",
+        name: "4. Backend & Database Architecture",
+        role: "Neon PostgreSQL, Drizzle ORM (17 tables), Scholar Auth, OTP verification & Password reset",
         color: "#C97A1E",
-        weight: 15, // 15% of system
-        desc: "Central orchestration tier: NextAuth authentication with session cookies, OTP email verification, deterministic curriculum topic tree API, learning profile scoring, and secure REST endpoints.",
+        weight: 25.0, // 25% of system
+        desc: "Serverless data & auth services: 17 Drizzle ORM relational schema tables with 7 migrations, secure bcrypt signup/login sessions, Nodemailer OTP verification, and full password reset flow.",
         items: [
-          { id: "be-1", text: "Implement user authentication with NextAuth & session cookies", weight: 3.0 },
-          { id: "be-2", text: "Build OTP email verification service with Nodemailer", weight: 3.0 },
-          { id: "be-3", text: "Build deterministic Curriculum Topic Tree & section boundaries API", weight: 3.0 },
-          { id: "be-4", text: "Build Learning Profile diagnostic scoring API & user preferences", weight: 3.0 },
-          { id: "be-5", text: "Build challenge attempt submission & progress state sync API routes", weight: 3.0 }
+          { id: "be-1", text: "Neon PostgreSQL setup with Drizzle ORM (17 relational schema tables & 7 migrations)", weight: 4.0, defaultDone: true },
+          { id: "be-2", text: "Complete Scholar Authentication (Signup, bcrypt hashing, Login session management)", weight: 3.5, defaultDone: true },
+          { id: "be-3", text: "Automated OTP verification with Nodemailer & secure token expiration", weight: 3.0, defaultDone: true },
+          { id: "be-4", text: "Complete Password Reset flow (ResetPasswordScreen.jsx & Server Action)", weight: 3.0, defaultDone: true },
+          { id: "be-5", text: "Active 3D gameplay session state persistence & reconnection logic", weight: 6.5, defaultDone: false },
+          { id: "be-6", text: "HNSW vector index deployment on book table for 10x query acceleration", weight: 5.0, defaultDone: false }
         ]
       },
       {
         id: 5,
-        key: "database",
-        name: "Database & Vector Storage Layer",
-        role: "Neon PostgreSQL, pgvector Extension, Drizzle ORM Schemas & Seeding",
-        color: "#1A754C",
-        weight: 10, // 10% of system
-        desc: "Persistent data tier: serverless Neon PostgreSQL cloud instance, pgvector extension for high-dimensional vector search, Drizzle ORM TypeScript schemas, and automated migration pipelines.",
+        key: "frontend",
+        name: "5. Frontend & 3D WebGL Layer",
+        role: "Next.js 14 client shell, Particle Galaxy, Living Parchment Book & 3D Avatars",
+        color: "#107E3E",
+        weight: 25.0, // 25% of system
+        desc: "Interactive WebGL & presentation tier: Next.js 14 client shell, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, and base 3D models for Male & Female avatars.",
         items: [
-          { id: "db-1", text: "Provision managed serverless PostgreSQL instance on Neon Cloud", weight: 2.0 },
-          { id: "db-2", text: "Enable pgvector extension & configure cosine similarity distance queries", weight: 2.0 },
-          { id: "db-3", text: "Write Drizzle ORM schemas (users, topics, textbook_chunks, attempts)", weight: 2.0 },
-          { id: "db-4", text: "Implement automated database migration & rollback pipeline", weight: 2.0 },
-          { id: "db-5", text: "Execute seed scripts for textbook concepts, test challenges & metadata", weight: 2.0 }
+          { id: "fe-1", text: "Next.js 14 client shell, screen routing, and golden cosmic UI system", weight: 1.5, defaultDone: true },
+          { id: "fe-2", text: "Interactive 3D Overworld Particle Galaxy with dynamic camera choreography", weight: 1.5, defaultDone: true },
+          { id: "fe-3", text: "3D Living Parchment Book (GLB models, orbit controls, domain tab switching)", weight: 1.5, defaultDone: true },
+          { id: "fe-4", text: "3D Character Pipeline: Base 3D character modeling & texturing for Male & Female player avatars (2 of 5 modeled)", weight: 1.5, defaultDone: true },
+          { id: "fe-5", text: "Character Rigging & WebGL Runtime Animation integration for Player Avatars", weight: 4.0, defaultDone: false },
+          { id: "fe-6", text: "Remaining 3 character models (AI Narrator, Shadow Male, Shadow Female)", weight: 4.5, defaultDone: false },
+          { id: "fe-7", text: "First playable 3D Walk-around Colonnade Chamber using Three.js / R3F", weight: 5.5, defaultDone: false },
+          { id: "fe-8", text: "Mount and retarget VRM/GLTF avatar models inside the 3D room", weight: 5.0, defaultDone: false }
         ]
       }
     ];
 
     // =============================================================
-    // STATE MANAGEMENT (LOCAL STORAGE)
+    // STATE MANAGEMENT (LOCAL STORAGE PERSISTENCE)
     // =============================================================
-    const STORAGE_KEY = "tales_of_wisdom_5layer_dashboard_v1";
+    const STORAGE_KEY = "tales_of_wisdom_audit_42pct_v2";
+
+    function getDefaultChecked() {
+      const defaults = {};
+      SYSTEM_LAYERS.forEach(l => {
+        l.items.forEach(it => {
+          if (it.defaultDone) {
+            defaults[it.id] = true;
+          }
+        });
+      });
+      return defaults;
+    }
 
     function loadState() {
       try {
@@ -786,9 +825,9 @@
         console.warn("Could not load state:", e);
       }
       return {
-        checkedItems: {},   // itemId -> true
-        expandedCards: {},  // layerId -> true
-        lastSaved: null
+        checkedItems: getDefaultChecked(),
+        expandedCards: { curriculum: true, rag: true, game: true, backend: true, frontend: true },
+        lastSaved: new Date().toISOString()
       };
     }
 
@@ -837,9 +876,9 @@
       saveState();
     }
 
-    function resetChecklistPrompt() {
-      if (confirm("Reset all 25 deliverables back to 0% (Not Started)?")) {
-        state.checkedItems = {};
+    function resetToAuditedBaseline() {
+      if (confirm("Reset all deliverables back to the Audited 42.0% Baseline?")) {
+        state.checkedItems = getDefaultChecked();
         saveState();
         renderApp();
       }
@@ -850,7 +889,7 @@
     // =============================================================
     function calculateProgress() {
       let totalChecked = 0;
-      let totalItems = 25;
+      let totalItems = 0;
       let totalSystemEarned = 0;
 
       const layerData = SYSTEM_LAYERS.map(l => {
@@ -863,10 +902,11 @@
             lChecked++;
             lEarned += it.weight;
           }
+          totalItems++;
           return {
             ...it,
             isDone,
-            layerShare: (it.weight / l.weight) * 100 // exactly 20% of layer
+            layerShare: (it.weight / l.weight) * 100
           };
         });
 
@@ -876,7 +916,7 @@
         const compPct = (lEarned / l.weight) * 100;
 
         let status = "Not Started";
-        if (compPct >= 100) status = "Completed";
+        if (compPct >= 99.9) status = "Completed";
         else if (compPct > 0) status = "In Progress";
 
         return {
@@ -930,7 +970,7 @@
       }
       const checkedSubEl = document.getElementById("kpi-checked-sub");
       if (checkedSubEl) {
-        checkedSubEl.textContent = `${data.totalItems - data.totalChecked} technical deliverables pending`;
+        checkedSubEl.textContent = `${data.totalItems - data.totalChecked} verified deliverables pending`;
       }
 
       // KPI: Deadline Countdown
@@ -955,7 +995,7 @@
             <div class="card-head" onclick="toggleCardCollapse('${l.key}')">
               <div class="card-title-group">
                 <div class="chevron-indicator">▶</div>
-                <span class="layer-badge" style="background:${l.color};">${l.weight}% OF SYSTEM</span>
+                <span class="layer-badge" style="background:${l.color};">${l.weight}% WEIGHT</span>
                 <span class="card-title">${l.name}</span>
               </div>
               <div class="card-head-right">
@@ -970,9 +1010,11 @@
             <div class="card-body">
               <div class="card-desc">${l.desc}</div>
               <div class="layer-metrics-banner">
-                <span>Architecture Weight: <strong>${l.weight}% of Total System</strong></span>
+                <span>Layer Weight: <strong>${l.weight}% of Total System</strong></span>
                 <span>•</span>
-                <span>Earned Contribution: <strong style="color:var(--green);">${l.earned.toFixed(1)}% / ${l.weight}%</strong></span>
+                <span>Layer Completion: <strong>${l.compPct.toFixed(1)}%</strong></span>
+                <span>•</span>
+                <span>Contribution to FYP: <strong style="color:var(--green);">${l.earned.toFixed(1)}% / ${l.weight}%</strong></span>
               </div>
 
               <div class="layer-track">
@@ -980,7 +1022,7 @@
               </div>
 
               <div class="checklist-title">
-                <span>Core Engineering Deliverables (${l.checkedCount} of ${l.totalCount} completed)</span>
+                <span>Verified Deliverables (${l.checkedCount} of ${l.totalCount} completed • ${l.earned.toFixed(1)}% of FYP earned)</span>
                 <span style="font-size:10px;color:var(--text-subtle);">CLICK ITEM TO TOGGLE</span>
               </div>
 
@@ -991,9 +1033,9 @@
                       <div class="custom-checkbox">${it.isDone ? '✓' : ''}</div>
                       <div class="check-text">${it.text}</div>
                       <span class="weight-chip ${it.isDone ? 'done' : 'pending'}">
-                        ${it.isDone ? `✓ +${it.weight.toFixed(1)}% Earned` : `+${it.weight.toFixed(1)}% System`}
+                        ${it.isDone ? `✓ +${it.weight.toFixed(1)}% Earned` : `+${it.weight.toFixed(1)}% FYP`}
                       </span>
-                      <span class="status-chip">${it.isDone ? 'Completed' : 'Pending'}</span>
+                      <span class="status-chip">${it.isDone ? 'Done' : 'Pending'}</span>
                     </div>
                   `;
                 }).join("")}
@@ -1029,16 +1071,17 @@
             <td style="font-weight:700;color:${l.color};">${l.name}</td>
             <td style="font-size:12px;color:var(--text-muted);">${l.role}</td>
             <td style="font-weight:600;">${l.checkedCount} / ${l.totalCount}</td>
-            <td style="font-weight:800;color:var(--navy);">${l.weight}%</td>
+            <td style="font-weight:800;color:var(--navy);">${l.weight.toFixed(1)}%</td>
+            <td style="font-weight:800;color:${l.color};">${l.compPct.toFixed(1)}%</td>
             <td>
               <div style="display:flex;align-items:center;gap:8px;">
                 <div class="mini-bar-wrap" style="flex:1;">
                   <div class="mini-bar-fill" style="width:${l.compPct}%;background:${l.color};"></div>
                 </div>
-                <span style="font-weight:800;font-size:12px;color:var(--navy);min-width:45px;">${l.compPct.toFixed(1)}%</span>
+                <span style="font-weight:800;font-size:12px;color:var(--navy);min-width:45px;">+${l.earned.toFixed(1)}%</span>
               </div>
               <div style="font-size:11px;color:var(--text-subtle);margin-top:2px;">
-                Earned ${l.earned.toFixed(1)}% / ${l.weight}% of System
+                Contributing ${l.earned.toFixed(1)}% / ${l.weight.toFixed(1)}% of FYP
               </div>
             </td>
             <td>${statusBadge}</td>
