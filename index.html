@@ -1089,9 +1089,14 @@
             <span class="metric-label">Final-Term Target (FYP-1)</span>
             <div class="metric-icon-box" style="background:var(--acc-pink-bg);color:var(--acc-pink);">🎯</div>
           </div>
-          <div class="metric-value" id="top-finalterm-val">50.0%</div>
+          <div class="metric-value" id="top-finalterm-val">
+            42.0% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 50%</span>
+          </div>
+          <div class="glass-mini-bar-track" style="height:6px;background:rgba(15,23,42,0.06);border-radius:99px;margin:8px 0;overflow:hidden;">
+            <div id="top-finalterm-bar" style="width:84%;height:100%;background:linear-gradient(90deg, #EC4899, #8B5CF6);border-radius:99px;transition:width 0.4s ease;"></div>
+          </div>
           <div class="metric-trend trend-up">
-            <span id="top-finalterm-sub">Current 42.0% • Only 8.0% to Goal</span>
+            <span id="top-finalterm-sub">84.0% achieved • Only 8.0% to Goal</span>
           </div>
         </div>
 
@@ -1504,16 +1509,22 @@
 
       const topFinaltermVal = document.getElementById("top-finalterm-val");
       if (topFinaltermVal) {
-        topFinaltermVal.textContent = "50.0%";
+        topFinaltermVal.innerHTML = `${data.totalSystemEarned.toFixed(1)}% <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 50%</span>`;
+      }
+
+      const topFinaltermBar = document.getElementById("top-finalterm-bar");
+      const pctOf50 = Math.min(100, Math.max(0, (data.totalSystemEarned / 50) * 100));
+      if (topFinaltermBar) {
+        topFinaltermBar.style.width = `${pctOf50.toFixed(1)}%`;
       }
 
       const topFinaltermSub = document.getElementById("top-finalterm-sub");
       if (topFinaltermSub) {
-        const rem = (50 - data.totalSystemEarned).toFixed(1);
+        const rem = Math.max(0, 50 - data.totalSystemEarned).toFixed(1);
         if (data.totalSystemEarned >= 50) {
-          topFinaltermSub.innerHTML = `<span>✓ Target Reached! (+${(data.totalSystemEarned - 50).toFixed(1)}% Ahead)</span>`;
+          topFinaltermSub.innerHTML = `<span>✓ 100% Target Met (+${(data.totalSystemEarned - 50).toFixed(1)}% Ahead)</span>`;
         } else {
-          topFinaltermSub.innerHTML = `<span>Current ${data.totalSystemEarned.toFixed(1)}% • Only ${rem}% to Goal</span>`;
+          topFinaltermSub.innerHTML = `<span>${pctOf50.toFixed(1)}% achieved • Only ${rem}% to Goal</span>`;
         }
       }
 
