@@ -1235,16 +1235,16 @@
         id: 1,
         key: "curriculum",
         name: "1. Curriculum & Pedagogy Specs",
-        role: "Textbook extraction, Bloom's Taxonomy & Beat Trio learning loop",
+        role: "Textbook extraction, structured lessons & 3-step learning loop",
         color: "#2A6F97",
         badgeBg: "rgba(42, 111, 151, 0.12)",
         weight: 15.0,
-        desc: "Pedagogical foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, and Bloom's Taxonomy & Beat Trio learning pedagogy mapping (Learn -> Apply -> Test).",
+        desc: "Educational foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, and a 3-step learning workflow: Learn (Concept) -> Apply (Practice) -> Test (Challenge).",
         items: [
           { id: "curr-1", text: "Extract & split real textbook chapters into structured Markdown (Parts 1 to 4, 11,000+ lines)", weight: 4.5, defaultDone: true },
-          { id: "curr-2", text: "Map Bloom's Taxonomy & Beat Trio learning pedagogy (Learn -> Apply -> Test)", weight: 4.5, defaultDone: true },
-          { id: "curr-3", text: "Formulate 5-question Diagnostic Onboarding battery (Huang 2023 / Chi Effect)", weight: 3.0, defaultDone: false },
-          { id: "curr-4", text: "Author complete narrative scripts & Socratic dialogue decision trees for remaining CS domains", weight: 3.0, defaultDone: false }
+          { id: "curr-2", text: "Interactive 3-Step Learning Loop: Concept -> Practice -> Assessment (Learn -> Apply -> Test)", weight: 4.5, defaultDone: true },
+          { id: "curr-3", text: "Initial 5-question student skill assessment & onboarding quiz", weight: 3.0, defaultDone: false },
+          { id: "curr-4", text: "Author interactive storyline scripts & guided hint decision trees for remaining CS domains", weight: 3.0, defaultDone: false }
         ]
       },
       {
@@ -1278,7 +1278,7 @@
           { id: "game-2", text: "Dynamic XP & Insight Points mathematical reward formulas (Deferred FYP-2)", weight: 3.0, defaultDone: false },
           { id: "game-3", text: "Diagnostic Persona Engine (persona.js) calculating 5 archetypes & Anxiety Clamp (Deferred FYP-2)", weight: 3.0, defaultDone: false },
           { id: "game-4", text: "Wire real-time 3D room player events to trigger challenge_attempts mutations (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-5", text: "Dynamic visual opacity mapping (Zeigarnik Effect) linked to live Struggle Score (Deferred FYP-2)", weight: 3.0, defaultDone: false }
+          { id: "game-5", text: "Dynamic visual feedback & room lighting linked to player progress (Deferred FYP-2)", weight: 3.0, defaultDone: false }
         ]
       },
       {
@@ -1323,7 +1323,7 @@
     // =============================================================
     // STATE PERSISTENCE (LOCAL STORAGE)
     // =============================================================
-    const STORAGE_KEY = "tales_of_wisdom_fyp1_recalibrated_v3";
+    const STORAGE_KEY = "tales_of_wisdom_fyp1_plain_terms_v4";
 
     function getDefaultChecked() {
       const defaults = {};

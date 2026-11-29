@@ -46,9 +46,9 @@ $$\text{Overall FYP-1 Progress} = 9.0\% + 0.0\% + 0.0\% + 12.0\% + 21.0\% = \mat
 
 ### 1. Curriculum & Pedagogy Specs (Weight: 15.0% | Done: 60.0% → +9.0%)
 - [x] **Extract & split real textbook chapters into structured Markdown** (Parts 1 to 4, 11,000+ lines) `[+4.5%]`
-- [x] **Map Bloom's Taxonomy & Beat Trio learning pedagogy** (Learn -> Apply -> Test) `[+4.5%]`
-- [ ] *Formulate 5-question Diagnostic Onboarding battery* (Huang 2023 / Chi Effect) `[+3.0%]`
-- [ ] *Author complete narrative scripts & Socratic dialogue decision trees for remaining CS domains* `[+3.0%]`
+- [x] **Interactive 3-Step Learning Loop: Concept -> Practice -> Assessment** (Learn -> Apply -> Test) `[+4.5%]`
+- [ ] *Initial 5-question student skill assessment & onboarding quiz* `[+3.0%]`
+- [ ] *Author interactive storyline scripts & guided hint decision trees for remaining CS domains* `[+3.0%]`
 
 ### 2. AI Narrative RAG Layer (Weight: 20.0% | Deferred for FYP-2 → +0.0%)
 - [ ] *PostgreSQL pgvector schema table (`book.js`) with 768-dimension vector support (Deferred FYP-2)* `[+4.0%]`
@@ -62,7 +62,7 @@ $$\text{Overall FYP-1 Progress} = 9.0\% + 0.0\% + 0.0\% + 12.0\% + 21.0\% = \mat
 - [ ] *Dynamic XP & Insight Points mathematical reward formulas (Deferred FYP-2)* `[+3.0%]`
 - [ ] *Diagnostic Persona Engine (`persona.js`) calculating 5 archetypes & Anxiety Clamp (Deferred FYP-2)* `[+3.0%]`
 - [ ] *Wire real-time 3D room player events to trigger `challenge_attempts` mutations (Deferred FYP-2)* `[+3.0%]`
-- [ ] *Dynamic visual opacity mapping (Zeigarnik Effect) linked to live Struggle Score (Deferred FYP-2)* `[+3.0%]`
+- [ ] *Dynamic visual feedback & room lighting linked to player progress (Deferred FYP-2)* `[+3.0%]`
 
 ### 4. Scholar Authentication & Account Tier (Weight: 25.0% | Done: 48.0% → +12.0%)
 - [x] **Neon PostgreSQL setup with Drizzle ORM** (17 relational schema tables & 7 migrations) `[+3.0%]`
