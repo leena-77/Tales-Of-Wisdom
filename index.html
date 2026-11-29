@@ -1078,15 +1078,15 @@
           </div>
           <div class="metric-value">5 <span style="font-size:16px;font-weight:600;color:var(--text-subtle);">/ 5</span></div>
           <div class="metric-trend trend-up">
-            <span>↑ 3 Active FYP-1</span>
-            <span style="color:var(--text-subtle);font-weight:400;margin-left:4px;">• 2 FYP-2 Deferred</span>
+            <span>↑ 5 Architecture Tiers</span>
+            <span style="color:var(--text-subtle);font-weight:400;margin-left:4px;">• Fully Mapped</span>
           </div>
         </div>
 
-        <!-- Card 4: Final-Term Target (FYP-1) -->
+        <!-- Card 4: Final-Term Target -->
         <div class="glass-metric-card">
           <div class="metric-card-top">
-            <span class="metric-label">Final-Term Target (FYP-1)</span>
+            <span class="metric-label">Final-Term Target</span>
             <div class="metric-icon-box" style="background:var(--acc-pink-bg);color:var(--acc-pink);">🎯</div>
           </div>
           <div class="metric-value" id="top-finalterm-val">
@@ -1166,7 +1166,7 @@
               <span class="legend-dot" style="background:#8B5CF6;"></span>
               <span>2. AI RAG (20%)</span>
             </div>
-            <div class="legend-node-val" id="leg-val-2">0.0% Done (+0.0%) [FYP-2]</div>
+            <div class="legend-node-val" id="leg-val-2">0.0% Done (+0.0%)</div>
           </div>
 
           <div class="legend-node">
@@ -1174,7 +1174,7 @@
               <span class="legend-dot" style="background:#EC4899;"></span>
               <span>3. Game Logic (15%)</span>
             </div>
-            <div class="legend-node-val" id="leg-val-3">0.0% Done (+0.0%) [FYP-2]</div>
+            <div class="legend-node-val" id="leg-val-3">0.0% Done (+0.0%)</div>
           </div>
 
           <div class="legend-node">
@@ -1214,7 +1214,7 @@
           <div class="insight-icon-box">💡</div>
           <div class="insight-text-box">
             <h4>Academic & Engineering Insights</h4>
-            <p id="insight-summary-text">Your team has verified <strong>12 of 27 core deliverables</strong> across active FYP-1 scope (Frontend Galaxy/Book/Avatars 16%, Auth & Backend 16%, Curriculum 10%), securing <strong>42.0% total progress</strong> (only 8.0% away from the 50% Final-Term target). 3D Walk-around Room, AI RAG & Game Logic Engine are deferred to FYP-2.</p>
+            <p id="insight-summary-text">Your team has verified <strong>12 of 27 core deliverables</strong> across all 5 architectural tiers, securing <strong>42.0% total progress</strong> (only 8.0% away from the 50% Final-Term target).</p>
           </div>
         </div>
         <button class="btn-glass-reset" style="width:auto;padding:8px 16px;" onclick="resetToAuditedBaseline()">
@@ -1250,35 +1250,35 @@
       {
         id: 2,
         key: "rag",
-        name: "2. AI Narrative RAG Layer (Deferred for FYP-2)",
-        role: "PostgreSQL pgvector, Nomic embeddings & Socratic Server Action (Target: FYP-2)",
+        name: "2. AI Narrative RAG Layer",
+        role: "PostgreSQL pgvector, Nomic embeddings & Socratic Server Action",
         color: "#8B5CF6",
         badgeBg: "rgba(139, 92, 246, 0.12)",
         weight: 20.0,
-        desc: "Deferred for FYP-2 scope: Ground-truth RAG retrieval engine, 768-dimension pgvector book table, Python nomic-embed-text embedding pipeline, and Next.js Socratic Server Action with Gemini prompt injection.",
+        desc: "Ground-truth RAG retrieval engine, 768-dimension pgvector book table, Python nomic-embed-text embedding pipeline, and Next.js Socratic Server Action with Gemini prompt injection.",
         items: [
-          { id: "rag-1", text: "PostgreSQL pgvector schema table (book.js) with 768-dimension vector support (Deferred FYP-2)", weight: 4.0, defaultDone: false },
-          { id: "rag-2", text: "Python embedding pipeline using Ollama nomic-embed-text (Deferred FYP-2)", weight: 4.0, defaultDone: false },
-          { id: "rag-3", text: "Next.js Server Action (socratic_rag.js) with cosine similarity search & Gemini prompt injection (Deferred FYP-2)", weight: 4.0, defaultDone: false },
-          { id: "rag-4", text: "End-to-end WebSocket / streaming integration from Socratic engine directly into 3D Room HUD (Deferred FYP-2)", weight: 4.0, defaultDone: false },
-          { id: "rag-5", text: "Real-time hallucination guardrail & citation verification pipeline (Deferred FYP-2)", weight: 4.0, defaultDone: false }
+          { id: "rag-1", text: "PostgreSQL pgvector schema table (book.js) with 768-dimension vector support", weight: 4.0, defaultDone: false },
+          { id: "rag-2", text: "Python embedding pipeline using Ollama nomic-embed-text", weight: 4.0, defaultDone: false },
+          { id: "rag-3", text: "Next.js Server Action (socratic_rag.js) with cosine similarity search & Gemini prompt injection", weight: 4.0, defaultDone: false },
+          { id: "rag-4", text: "End-to-end WebSocket / streaming integration from Socratic engine directly into 3D Room HUD", weight: 4.0, defaultDone: false },
+          { id: "rag-5", text: "Real-time hallucination guardrail & citation verification pipeline", weight: 4.0, defaultDone: false }
         ]
       },
       {
         id: 3,
         key: "game",
-        name: "3. Game Logic Engine (Deferred for FYP-2)",
-        role: "Adaptive difficulty scoring, Shadow threshold, Dynamic XP & IP rewards (Target: FYP-2)",
+        name: "3. Game Logic Engine",
+        role: "Adaptive difficulty scoring, Shadow threshold, Dynamic XP & IP rewards",
         color: "#EC4899",
         badgeBg: "rgba(236, 72, 153, 0.12)",
         weight: 15.0,
-        desc: "Deferred for FYP-2 scope: Adaptive difficulty scoring, Shadow Meter threshold, dynamic Domain XP/IP reward logic, and player profiling engine mapping learner styles.",
+        desc: "Adaptive difficulty scoring, Shadow Meter threshold, dynamic Domain XP/IP reward logic, and player profiling engine mapping learner styles.",
         items: [
-          { id: "game-1", text: "Mathematical formulation of Struggle Score (S) & Shadow Meter threshold (M) (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-2", text: "Dynamic XP & Insight Points mathematical reward formulas (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-3", text: "Player profiling engine (persona.js) mapping learner styles & adaptive pace (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-4", text: "Wire real-time 3D room player events to trigger challenge_attempts mutations (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-5", text: "Dynamic visual feedback & room lighting linked to player progress (Deferred FYP-2)", weight: 3.0, defaultDone: false }
+          { id: "game-1", text: "Mathematical formulation of Struggle Score (S) & Shadow Meter threshold (M)", weight: 3.0, defaultDone: false },
+          { id: "game-2", text: "Dynamic XP & Insight Points mathematical reward formulas", weight: 3.0, defaultDone: false },
+          { id: "game-3", text: "Player profiling engine (persona.js) mapping learner styles & adaptive pace", weight: 3.0, defaultDone: false },
+          { id: "game-4", text: "Wire real-time 3D room player events to trigger challenge_attempts mutations", weight: 3.0, defaultDone: false },
+          { id: "game-5", text: "Dynamic visual feedback & room lighting linked to player progress", weight: 3.0, defaultDone: false }
         ]
       },
       {
@@ -1295,8 +1295,8 @@
           { id: "be-2", text: "Complete Scholar Authentication (Signup, bcrypt hashing, Login session management)", weight: 4.0, defaultDone: true },
           { id: "be-3", text: "Automated OTP verification with Nodemailer & secure token expiration", weight: 4.0, defaultDone: true },
           { id: "be-4", text: "Complete Password Reset flow (ResetPasswordScreen.jsx & Server Action)", weight: 4.0, defaultDone: true },
-          { id: "be-5", text: "Active 3D gameplay session state persistence & reconnection logic (Deferred FYP-2)", weight: 4.5, defaultDone: false },
-          { id: "be-6", text: "HNSW vector index deployment on book table for 10x query acceleration (Deferred FYP-2)", weight: 4.5, defaultDone: false }
+          { id: "be-5", text: "Active 3D gameplay session state persistence & reconnection logic", weight: 4.5, defaultDone: false },
+          { id: "be-6", text: "HNSW vector index deployment on book table for 10x query acceleration", weight: 4.5, defaultDone: false }
         ]
       },
       {
@@ -1307,15 +1307,15 @@
         color: "#10B981",
         badgeBg: "rgba(16, 185, 129, 0.12)",
         weight: 25.0,
-        desc: "Interactive WebGL & presentation tier: Next.js 14 client shell with golden cosmic UI, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, base 3D character models for player avatars, and Mixamo WebGL runtime animations (3D Walk-around Chamber deferred to FYP-2).",
+        desc: "Interactive WebGL & presentation tier: Next.js 14 client shell with golden cosmic UI, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, base 3D character models for player avatars, and Mixamo WebGL runtime animations.",
         items: [
           { id: "fe-1", text: "Next.js 14 client shell, screen routing, and golden cosmic UI system", weight: 3.2, defaultDone: true },
           { id: "fe-2", text: "Interactive 3D Overworld Particle Galaxy with dynamic camera choreography", weight: 3.2, defaultDone: true },
           { id: "fe-3", text: "3D Living Parchment Book (GLB models, orbit controls, domain tab switching)", weight: 3.2, defaultDone: true },
           { id: "fe-4", text: "3D Character Pipeline: Base 3D character modeling & texturing for Male & Female player avatars", weight: 3.2, defaultDone: true },
           { id: "fe-5", text: "Character Rigging & Mixamo WebGL Runtime Animation integration for Player Avatars", weight: 3.2, defaultDone: true },
-          { id: "fe-6", text: "Playable 3D Walk-around Colonnade Chamber using Three.js / R3F (Deferred FYP-2)", weight: 4.5, defaultDone: false },
-          { id: "fe-7", text: "Mounting avatars, room collisions & remaining 3 character models (Deferred FYP-2)", weight: 4.5, defaultDone: false }
+          { id: "fe-6", text: "Playable 3D Walk-around Colonnade Chamber using Three.js / R3F", weight: 4.5, defaultDone: false },
+          { id: "fe-7", text: "Mounting avatars, room collisions & remaining 3 character models", weight: 4.5, defaultDone: false }
         ]
       }
     ];
@@ -1323,7 +1323,7 @@
     // =============================================================
     // STATE PERSISTENCE (LOCAL STORAGE)
     // =============================================================
-    const STORAGE_KEY = "tales_of_wisdom_fyp1_no_room_no_rag_v5";
+    const STORAGE_KEY = "tales_of_wisdom_clean_dashboard_v6";
 
     function getDefaultChecked() {
       const defaults = {};
