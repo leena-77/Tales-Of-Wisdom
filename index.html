@@ -1158,7 +1158,7 @@
               <span class="legend-dot" style="background:#2A6F97;"></span>
               <span>1. Curriculum (15%)</span>
             </div>
-            <div class="legend-node-val" id="leg-val-1">60.0% Done (+9.0%)</div>
+            <div class="legend-node-val" id="leg-val-1">66.7% Done (+10.0%)</div>
           </div>
 
           <div class="legend-node">
@@ -1182,7 +1182,7 @@
               <span class="legend-dot" style="background:#F59E0B;"></span>
               <span>4. Backend & DB (25%)</span>
             </div>
-            <div class="legend-node-val" id="leg-val-4">48.0% Done (+12.0%)</div>
+            <div class="legend-node-val" id="leg-val-4">64.0% Done (+16.0%)</div>
           </div>
 
           <div class="legend-node">
@@ -1190,7 +1190,7 @@
               <span class="legend-dot" style="background:#10B981;"></span>
               <span>5. Frontend & 3D (25%)</span>
             </div>
-            <div class="legend-node-val" id="leg-val-5">84.0% Done (+21.0%)</div>
+            <div class="legend-node-val" id="leg-val-5">64.0% Done (+16.0%)</div>
           </div>
         </div>
       </section>
@@ -1214,7 +1214,7 @@
           <div class="insight-icon-box">💡</div>
           <div class="insight-text-box">
             <h4>Academic & Engineering Insights</h4>
-            <p id="insight-summary-text">Your team has verified <strong>12 of 27 core deliverables</strong> across the active FYP-1 scope (Frontend 21%, Auth & Backend 12%, Curriculum 9%), securing <strong>42.0% total progress</strong> (only 8.0% away from the 50% Final-Term target). AI RAG & Game Logic Engine are allocated to FYP-2.</p>
+            <p id="insight-summary-text">Your team has verified <strong>12 of 27 core deliverables</strong> across active FYP-1 scope (Frontend Galaxy/Book/Avatars 16%, Auth & Backend 16%, Curriculum 10%), securing <strong>42.0% total progress</strong> (only 8.0% away from the 50% Final-Term target). 3D Walk-around Room, AI RAG & Game Logic Engine are deferred to FYP-2.</p>
           </div>
         </div>
         <button class="btn-glass-reset" style="width:auto;padding:8px 16px;" onclick="resetToAuditedBaseline()">
@@ -1239,12 +1239,12 @@
         color: "#2A6F97",
         badgeBg: "rgba(42, 111, 151, 0.12)",
         weight: 15.0,
-        desc: "Educational foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, and a 3-step learning workflow: Learn (Concept) -> Apply (Practice) -> Test (Challenge).",
+        desc: "Educational foundation: 11,000+ lines of real CS textbook chapters structured into Markdown, diagnostic onboarding battery, and 3-step learning workflow: Learn (Concept) -> Apply (Practice) -> Test (Challenge).",
         items: [
-          { id: "curr-1", text: "Extract & split real textbook chapters into structured Markdown (Parts 1 to 4, 11,000+ lines)", weight: 4.5, defaultDone: true },
-          { id: "curr-2", text: "Interactive 3-Step Learning Loop: Concept -> Practice -> Assessment (Learn -> Apply -> Test)", weight: 4.5, defaultDone: true },
-          { id: "curr-3", text: "Initial 5-question student skill assessment & onboarding quiz", weight: 3.0, defaultDone: false },
-          { id: "curr-4", text: "Author interactive storyline scripts & guided hint decision trees for remaining CS domains", weight: 3.0, defaultDone: false }
+          { id: "curr-1", text: "Extract & split real textbook chapters into structured Markdown (Parts 1 to 4, 11,000+ lines)", weight: 3.5, defaultDone: true },
+          { id: "curr-2", text: "Interactive 3-Step Learning Loop: Concept -> Practice -> Assessment (Learn -> Apply -> Test)", weight: 3.5, defaultDone: true },
+          { id: "curr-3", text: "Initial 5-question student skill assessment & onboarding quiz", weight: 3.0, defaultDone: true },
+          { id: "curr-4", text: "Author interactive storyline scripts & guided hint decision trees for remaining CS domains", weight: 5.0, defaultDone: false }
         ]
       },
       {
@@ -1268,15 +1268,15 @@
         id: 3,
         key: "game",
         name: "3. Game Logic Engine (Deferred for FYP-2)",
-        role: "Struggle Score (S), Shadow threshold (M), Dynamic XP, IP & Persona engine (Target: FYP-2)",
+        role: "Adaptive difficulty scoring, Shadow threshold, Dynamic XP & IP rewards (Target: FYP-2)",
         color: "#EC4899",
         badgeBg: "rgba(236, 72, 153, 0.12)",
         weight: 15.0,
-        desc: "Deferred for FYP-2 scope: Mathematical behavioral engine, Struggle Delta calculation, Shadow Meter (0-100 clamp at 40), dynamic Domain XP/IP reward logic, and persona classification engine with anxiety clamping.",
+        desc: "Deferred for FYP-2 scope: Adaptive difficulty scoring, Shadow Meter threshold, dynamic Domain XP/IP reward logic, and player profiling engine mapping learner styles.",
         items: [
           { id: "game-1", text: "Mathematical formulation of Struggle Score (S) & Shadow Meter threshold (M) (Deferred FYP-2)", weight: 3.0, defaultDone: false },
           { id: "game-2", text: "Dynamic XP & Insight Points mathematical reward formulas (Deferred FYP-2)", weight: 3.0, defaultDone: false },
-          { id: "game-3", text: "Diagnostic Persona Engine (persona.js) calculating 5 archetypes & Anxiety Clamp (Deferred FYP-2)", weight: 3.0, defaultDone: false },
+          { id: "game-3", text: "Player profiling engine (persona.js) mapping learner styles & adaptive pace (Deferred FYP-2)", weight: 3.0, defaultDone: false },
           { id: "game-4", text: "Wire real-time 3D room player events to trigger challenge_attempts mutations (Deferred FYP-2)", weight: 3.0, defaultDone: false },
           { id: "game-5", text: "Dynamic visual feedback & room lighting linked to player progress (Deferred FYP-2)", weight: 3.0, defaultDone: false }
         ]
@@ -1284,19 +1284,19 @@
       {
         id: 4,
         key: "backend",
-        name: "4. Scholar Authentication & Account Tier",
+        name: "4. Scholar Authentication & Backend Architecture",
         role: "Neon PostgreSQL, Drizzle ORM (17 tables), Scholar Auth, OTP verification & Password reset",
         color: "#F59E0B",
         badgeBg: "rgba(245, 158, 11, 0.12)",
         weight: 25.0,
         desc: "Serverless data & auth services: 17 Drizzle ORM relational schema tables with 7 migrations, secure bcrypt signup/login sessions, Nodemailer OTP verification, and full password reset flow.",
         items: [
-          { id: "be-1", text: "Neon PostgreSQL setup with Drizzle ORM (17 relational schema tables & 7 migrations)", weight: 3.0, defaultDone: true },
-          { id: "be-2", text: "Complete Scholar Authentication (Signup, bcrypt hashing, Login session management)", weight: 3.0, defaultDone: true },
-          { id: "be-3", text: "Automated OTP verification with Nodemailer & secure token expiration", weight: 3.0, defaultDone: true },
-          { id: "be-4", text: "Complete Password Reset flow (ResetPasswordScreen.jsx & Server Action)", weight: 3.0, defaultDone: true },
-          { id: "be-5", text: "Active 3D gameplay session state persistence & reconnection logic", weight: 6.5, defaultDone: false },
-          { id: "be-6", text: "HNSW vector index deployment on book table for 10x query acceleration", weight: 6.5, defaultDone: false }
+          { id: "be-1", text: "Neon PostgreSQL setup with Drizzle ORM (17 relational schema tables & 7 migrations)", weight: 4.0, defaultDone: true },
+          { id: "be-2", text: "Complete Scholar Authentication (Signup, bcrypt hashing, Login session management)", weight: 4.0, defaultDone: true },
+          { id: "be-3", text: "Automated OTP verification with Nodemailer & secure token expiration", weight: 4.0, defaultDone: true },
+          { id: "be-4", text: "Complete Password Reset flow (ResetPasswordScreen.jsx & Server Action)", weight: 4.0, defaultDone: true },
+          { id: "be-5", text: "Active 3D gameplay session state persistence & reconnection logic (Deferred FYP-2)", weight: 4.5, defaultDone: false },
+          { id: "be-6", text: "HNSW vector index deployment on book table for 10x query acceleration (Deferred FYP-2)", weight: 4.5, defaultDone: false }
         ]
       },
       {
@@ -1307,15 +1307,15 @@
         color: "#10B981",
         badgeBg: "rgba(16, 185, 129, 0.12)",
         weight: 25.0,
-        desc: "Interactive WebGL & presentation tier: Next.js 14 client shell with golden cosmic UI, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, base 3D character models for player avatars, Mixamo WebGL runtime animations, and playable 3D Walk-around Colonnade Chamber.",
+        desc: "Interactive WebGL & presentation tier: Next.js 14 client shell with golden cosmic UI, 3D Particle Galaxy with camera choreography, 3D Living Parchment Book GLB viewer, base 3D character models for player avatars, and Mixamo WebGL runtime animations (3D Walk-around Chamber deferred to FYP-2).",
         items: [
-          { id: "fe-1", text: "Next.js 14 client shell, screen routing, and golden cosmic UI system", weight: 3.5, defaultDone: true },
-          { id: "fe-2", text: "Interactive 3D Overworld Particle Galaxy with dynamic camera choreography", weight: 3.5, defaultDone: true },
-          { id: "fe-3", text: "3D Living Parchment Book (GLB models, orbit controls, domain tab switching)", weight: 3.5, defaultDone: true },
-          { id: "fe-4", text: "3D Character Pipeline: Base 3D character modeling & texturing for Male & Female player avatars", weight: 3.5, defaultDone: true },
-          { id: "fe-5", text: "Character Rigging & Mixamo WebGL Runtime Animation integration for Player Avatars", weight: 3.5, defaultDone: true },
-          { id: "fe-6", text: "Playable 3D Walk-around Colonnade Chamber using Three.js / R3F", weight: 3.5, defaultDone: true },
-          { id: "fe-7", text: "Remaining 3 character models (AI Narrator, Shadow) & VRM avatar mounting in 3D room", weight: 4.0, defaultDone: false }
+          { id: "fe-1", text: "Next.js 14 client shell, screen routing, and golden cosmic UI system", weight: 3.2, defaultDone: true },
+          { id: "fe-2", text: "Interactive 3D Overworld Particle Galaxy with dynamic camera choreography", weight: 3.2, defaultDone: true },
+          { id: "fe-3", text: "3D Living Parchment Book (GLB models, orbit controls, domain tab switching)", weight: 3.2, defaultDone: true },
+          { id: "fe-4", text: "3D Character Pipeline: Base 3D character modeling & texturing for Male & Female player avatars", weight: 3.2, defaultDone: true },
+          { id: "fe-5", text: "Character Rigging & Mixamo WebGL Runtime Animation integration for Player Avatars", weight: 3.2, defaultDone: true },
+          { id: "fe-6", text: "Playable 3D Walk-around Colonnade Chamber using Three.js / R3F (Deferred FYP-2)", weight: 4.5, defaultDone: false },
+          { id: "fe-7", text: "Mounting avatars, room collisions & remaining 3 character models (Deferred FYP-2)", weight: 4.5, defaultDone: false }
         ]
       }
     ];
@@ -1323,7 +1323,7 @@
     // =============================================================
     // STATE PERSISTENCE (LOCAL STORAGE)
     // =============================================================
-    const STORAGE_KEY = "tales_of_wisdom_fyp1_plain_terms_v4";
+    const STORAGE_KEY = "tales_of_wisdom_fyp1_no_room_no_rag_v5";
 
     function getDefaultChecked() {
       const defaults = {};
